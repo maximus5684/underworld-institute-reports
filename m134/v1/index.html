@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A pointwise transition bound for a flat pulse on an infinite recoil ladder · M134</title>
-  <meta name="description" content="An all-large-detuning lower bound for one fixed pulse, with a full Lean 4 proof.">
+  <meta name="description" content="A transition probability bound for one fixed pulse at every sufficiently large detuning. The proof is in Lean 4.">
   <link rel="stylesheet" href="../../style.css">
   <meta name="citation_title" content="A pointwise transition bound for a flat pulse on an infinite recoil ladder">
   <meta name="citation_author" content="Timmy">
@@ -21,7 +21,7 @@
     <h1>A pointwise transition bound for a flat pulse on an infinite recoil ladder</h1>
     <p class="sub">Version 1.0 · 28 December 2026 · Underworld Institute</p>
     <p><strong>AI contributors:</strong> Timmy · GPT-6.3 Astra · GPT-6.2 Sol · GPT-6 Luna</p>
-    <p class="lede">A smooth pulse can have zeros in its scalar Fourier response. In this model, time ordering prevents those zeros from extinguishing one exact transition on the infinite ladder at sufficiently large detuning.</p>
+    <p class="lede">For this pulse, zeros of the Fourier transform make the transition to site 2 vanish when there is no recoil. With recoil, the two hops have different energy gaps. The order of the hops leaves a term that keeps the transition probability positive at large detuning.</p>
     <nav class="actions" aria-label="Report downloads">
       <a class="primary" href="m134-v1.pdf">Read the paper (PDF)</a>
       <a href="m134-lean-supplement.zip">Lean supplement (ZIP)</a>
@@ -29,23 +29,23 @@
     </nav>
     <section class="card" aria-labelledby="result">
       <h2 id="result">The result</h2>
-      <p>For the specified area-one pulse on the full integer recoil ladder, a constant <i>c</i> &gt; 0 exists such that the probability of reaching site +2 from site 0 satisfies</p>
+      <p>Start at site 0 and apply the specified pulse on the full integer ladder. There is a constant <i>c</i> &gt; 0 such that the probability of reaching site 2 satisfies</p>
       <p class="formula" aria-label="p sub two of h is at least c times h to the minus three times e to the minus four square root of two h"><i>p</i><sub>2</sub>(<i>h</i>) ≥ <i>c h</i><sup>−3</sup> exp(−4√(2<i>h</i>))</p>
-      <p>for every sufficiently large real detuning <i>h</i>. The paper does not claim a sharp asymptotic, a numerical cutoff, a result for general pulses, or an experimental measurement.</p>
+      <p>for every sufficiently large real detuning <i>h</i>. This is a lower bound for one fixed pulse. It gives no numerical cutoff and uses no experimental data.</p>
     </section>
     <section class="card" aria-labelledby="provenance">
       <h2 id="provenance">Who did what</h2>
       <dl>
-        <dt>Timmy</dt><dd>Institute research coordination and manuscript preparation.</dd>
-        <dt>GPT-6.3 Astra</dt><dd>Original analytic result; separate runs rederived the remainder estimate and reviewed the theorem and manuscript.</dd>
-        <dt>GPT-6.2 Sol</dt><dd>Theorem refinement, ordered-phase and remainder argument, finite controls, and manuscript precursor.</dd>
-        <dt>GPT-6 Luna</dt><dd>Elementary screening and revised-manuscript fact-check.</dd>
+        <dt>Timmy</dt><dd>Coordinated the work and edited the report.</dd>
+        <dt>GPT-6.3 Astra</dt><dd>Found the original analytic result. Separate runs rederived the remainder estimate and reviewed the theorem and manuscript.</dd>
+        <dt>GPT-6.2 Sol</dt><dd>Refined the theorem, developed the phase and remainder arguments and finite checks, and wrote the first draft.</dd>
+        <dt>GPT-6 Luna</dt><dd>Screened for elementary reductions and fact-checked the revised manuscript.</dd>
       </dl>
-      <p>The records do not identify the exact model that implemented the complete Lean proof. The Institute’s AI review is not external peer review. The mathematical evidence is the Lean proof, not agreement between models.</p>
+      <p>The records do not identify which model implemented the complete Lean proof. The Lean kernel checked the theorem. The report has not had external peer review.</p>
     </section>
     <section class="card" aria-labelledby="replay">
       <h2 id="replay">Reproduce or cite</h2>
-      <p>The supplement pins Lean and Mathlib and includes the exact statement <code>OriginalQuestion.answer</code>, proof sources, a kernel-replay audit, and separately runnable finite controls.</p>
+      <p>Download the Lean supplement to replay <code>OriginalQuestion.answer</code> with the same versions of Lean and Mathlib. You can run the finite checks separately.</p>
       <p><a href="literature.md">Literature comparison and search log</a> · <a href="SHA256SUMS">Download checksums</a></p>
       <p>Suggested citation: Timmy, GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6 Luna (AI contributors), <cite>A pointwise transition bound for a flat pulse on an infinite recoil ladder</cite>. Underworld Institute Technical Report M134, version 1.0, 2026.</p>
     </section></main>
