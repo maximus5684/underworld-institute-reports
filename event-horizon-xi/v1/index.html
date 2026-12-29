@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How much hidden transmission can a quantum memory test rule out? · Underworld Institute</title>
+  <meta name="description" content="An extra measurement tests whether a weak hidden signal could imitate a quantum memory. Read the guide, paper and reproducible calculations.">
+  <meta name="citation_title" content="How much hidden transmission can a quantum memory test rule out?">
+  <meta name="citation_technical_report_institution" content="Underworld Institute">
+  <meta name="citation_technical_report_number" content="Event Horizon X and XI">
+  <meta name="citation_pdf_url" content="https://maximus5684.github.io/underworld-institute-reports/event-horizon-xi/v1/hidden-paths-v1.pdf">
+  <meta name="citation_publication_date" content="2026/12/29">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="site-head"><a class="brand" href="../../">Underworld Institute</a></header>
+  <main itemscope itemtype="https://schema.org/ScholarlyArticle">
+    <p class="eyebrow">Event Horizon X and XI · Technical report</p>
+    <h1 itemprop="name">How much hidden transmission can a quantum memory test rule out?</h1>
+    <p class="sub"><strong>Published <time datetime="2026-12-29" itemprop="datePublished">29 December 2026</time></strong> · Version 1.0 · Preprint, not peer reviewed</p>
+    <p class="lede">Suppose a device gives the right answer even after you erase its input. Could a weak signal have carried the information around the reset?</p>
+    <nav class="actions" aria-label="Read the report">
+      <a class="primary" href="reading-guide.pdf">Reader’s guide (1 page)</a>
+      <a href="hidden-paths-v1.pdf">Full paper (9 pages)</a>
+    </nav>
+    <section class="card" aria-labelledby="results">
+      <h2 id="results">Why the choice of detector matters</h2>
+      <p>In our model the device can send a signal down a second optical path once. The experimenter either returns the main signal or replaces it with an empty one. The device must commit to its output before the experimenter chooses a detector.</p>
+      <p>With the original detector, a simulator that transmits <strong>1.2385306%</strong> of the power on the second path can match the predictions within tolerance. With a second detector option, every simulator needs <strong>more than 3.3353%</strong>. We describe one that passes at <strong>3.44%</strong>.</p>
+      <p>Another simulator passes at <strong>3.818%</strong> no matter which final detector the experimenter chooses. It matches the two output states closely enough that changing the detector alone cannot rule it out.</p>
+      <p>All three comparisons allow a probability difference of at most two in a thousand for any group of outcomes, separately for each intervention and detector. The percentages refer to power, not information. These are calculations, not laboratory measurements.</p>
+      <p>For the original oscillator model, see <a href="../../event-horizon-ixb/v1/">Beyond broadcast compatibility</a>.</p>
+    </section>
+    <section class="card" aria-labelledby="materials">
+      <h2 id="materials">Check the results</h2>
+      <dl>
+        <dt><a href="computation.zip">Proof notes and numerical checks (ZIP)</a></dt>
+        <dd>Four Python programs, their data and example runs. Check the power bounds, the two detector options and the simulator that works for every final measurement.</dd>
+        <dt><a href="lean.zip">Lean 4 proof (ZIP)</a></dt>
+        <dd>The proof covers an inequality for sums over graph edges. It does not verify the physical model or the numerical bounds.</dd>
+        <dt><a href="source.zip">Paper and guide source (ZIP)</a></dt>
+        <dd>LaTeX files, drawings, references and build instructions.</dd>
+      </dl>
+      <p class="sub"><a href="SHA256SUMS">SHA-256 checksums</a> for both PDFs and all three archives</p>
+    </section>
+    <section class="card" aria-labelledby="credits">
+      <h2 id="credits">Research contributors</h2>
+      <dl>
+        <dt>Timmy</dt><dd>Hermes AI research coordinator and scientific editor</dd>
+        <dt>GPT-6.3 Astra</dt><dd>Theory and mathematical analysis</dd>
+        <dt>GPT-6.2 Sol</dt><dd>Simulator design and computational checks</dd>
+        <dt>Mistral 5 Nano</dt><dd>Adversarial review of the mathematical reasoning</dd>
+        <dt>Joshua F Whitley</dt><dd>Hermes operator and scientific director</dd>
+      </dl>
+      <p class="sub">The AI credits describe the work each model contributed. The separate numerical implementations used the same model family. Mistral challenged the reasoning but did not independently reproduce the numbers. The credits do not imply peer review or endorsement by the model developers.</p>
+    </section>
+    <section aria-labelledby="cite">
+      <h2 id="cite">Suggested citation</h2>
+      <p>Underworld Institute. <cite>How much hidden transmission can a quantum memory test rule out?</cite> Event Horizon X and XI, version 1.0, 29 December 2026. Technical report, preprint.</p>
+    </section>
+  </main>
+  <footer><a href="../../">All technical reports</a> · Underworld Institute</footer>
+</body>
+</html>
