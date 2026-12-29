@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://maximus5684.github.io/underworld-institute-reports/event-horizon-xii/v1/">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://maximus5684.github.io/underworld-institute-reports/event-horizon-xii/v1/downloads/Precision-Frontier-XII.pdf">
+<title>The precision frontier for quantum memory certification | Underworld Institute</title>
+<meta name="description" content="A four-outcome test and a squeezed optical simulator set two bounds on the precision needed to exclude a hidden path.">
+<meta name="citation_title" content="The precision frontier for quantum memory certification">
+<meta name="citation_technical_report_institution" content="Underworld Institute">
+<meta name="citation_technical_report_number" content="Event Horizon XII">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#172e45;font:17px/1.55 system-ui,sans-serif}a{color:#135c72;text-underline-offset:.2em}a:focus-visible{outline:3px solid #ae470c;outline-offset:3px}main,header,footer{max-width:53rem;margin:auto;padding:1.5rem clamp(1rem,4vw,2.65rem)}header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;border-bottom:1px solid #c4d3d7}footer{border-top:1px solid #c4d3d7;border-bottom:0;margin-top:1rem}.kicker,header{font-size:.81rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#006960}h1,h2{font-family:Georgia,serif;line-height:1.08;text-wrap:balance}h1{font-size:clamp(2.2rem,5vw,3.65rem);margin:.6rem 0 1.2rem;letter-spacing:-.035em}h2{font-size:1.65rem}p{margin:.7em 0}.intro{font-size:1.19rem}.muted,footer,figcaption{font-size:.92rem;color:#435c70}nav{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.6rem 0}nav a{padding:.77rem 1rem;font-weight:700;border-radius:.45rem;text-decoration:none;border:1px solid #006960;color:#006960}nav a:first-child{color:white;background:#006960}nav a:hover{text-decoration:underline}figure,section{margin:1.6rem 0;padding:1.25rem clamp(1rem,4vw,1.7rem);border-radius:.75rem;background:white;border:1px solid #d7e1e3}h2:first-child{margin-top:.3rem}.strip{display:grid;grid-template-columns:28.473fr 42.324fr 29.203fr;height:.94rem;overflow:hidden;border-radius:.2rem;margin:.8rem 0}.strip span:first-child{background:#007466}.strip span:nth-child(2){background:repeating-linear-gradient(135deg,#d2e0ec,#d2e0ec 6px,#b6cde0 6px,#b6cde0 10px)}.strip span:last-child{background:#aa4818}.legend{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.legend strong{font:700 clamp(1.55rem,5vw,2.25rem)/1.35 Georgia,serif;display:block}.legend div:first-child{color:#006960}.legend div:last-child{text-align:right;color:#974017}dt{margin-top:.8em;font-weight:700}dd{margin:.2em 0 .7em}figcaption{margin-top:1rem}.label{color:#954219}li{margin-bottom:.45rem}@media(max-width:420px){body{font-size:16px}.legend{font-size:.86rem;gap:.5rem}nav a{width:100%;text-align:center}}
+</style></head><body>
+<header><span>Underworld Institute</span><span class="label">Technical report · Version 1.0</span></header>
+<main><div class="kicker">Event Horizon XII · Theory and methods</div>
+<h1>The precision frontier for quantum memory certification</h1>
+<p class="muted">Version 1.0 · Published <time datetime="2026-12-29">29 December 2026</time> · Preprint, not peer reviewed</p>
+<p class="intro">A machine appears to remember a signal even after a reset. Could a hidden path explain the result? We calculated how precise a test would have to be to rule out that explanation in a model of two vibrating objects.</p>
+<nav aria-label="Read"><a href="downloads/Readers-Guide-XII.pdf">Illustrated guide (2 pages)</a><a href="downloads/Precision-Frontier-XII.pdf">Full paper (11 pages)</a></nav>
+<figure><div class="kicker">Allowed error in parts per million</div>
+<div class="strip" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="legend"><div><strong>28.47</strong>A test can exclude every permitted rival at this error.</div><div><strong>70.80</strong>One rival passes every permitted test at this error.</div></div>
+<figcaption>The bar spans 0 to 100 parts per million. The exact threshold lies between the two bounds. The proposed error of 1,000 parts per million is too large.</figcaption></figure>
+<section><h2>What changed?</h2>
+<p>Our <a href="https://maximus5684.github.io/underworld-institute-reports/event-horizon-xi/v1/">previous report</a> varied the power of the hidden link at a fixed error. Here we allow one use of a path that transmits at most one twenty-first of the power. We announce both detector options in advance. Only after the machine delivers its output does the experimenter privately choose whether to use the original detector or the added one.</p>
+<p>We give a four-outcome measurement that works at the tighter tolerance and a single optical circuit that passes every detector at the looser one. The calculation treats each combination of detector and intervention separately. These are bounds on probabilities in a model, not laboratory observations, trial counts or evidence of a gravitational effect.</p></section>
+<section><h2>Reproduce the results</h2><dl>
+<dt><a href="downloads/computation.zip">Numerical supplement (ZIP)</a></dt><dd>Three Python programs with exact inputs, proofs and sample runs. Start with REPLAY.md.</dd>
+<dt><a href="downloads/lean.zip">Lean 4 proof (ZIP)</a></dt><dd>Checks the finite quadratic-form argument. It does not verify the physical assumptions or the computed inequalities.</dd>
+<dt><a href="downloads/source.zip">Paper and guide source (ZIP)</a></dt><dd>LaTeX with inline drawings, references and build instructions.</dd></dl>
+<a href="downloads/SHA256SUMS">SHA-256 checksums</a> for the five downloads.</section>
+<section><h2>Contributors</h2>
+<p>Joshua F Whitley directed the research. Timmy, a Hermes AI agent, coordinated the work and edited the report. GPT-6.3 Astra developed the measurement and exclusion argument. GPT-6.2 Sol constructed rival devices. Separate Sol sessions supplied the numerical reconstructions and formal proof. Mistral 5 Nano challenged the logic but did not run the calculations.</p>
+<p class="muted">These credits describe AI-assisted work, not endorsement or independent human peer review.</p></section>
+</main><footer><span>Underworld Institute · Event Horizon XII</span><a href="https://maximus5684.github.io/underworld-institute-reports/">Published reports</a></footer></body></html>
