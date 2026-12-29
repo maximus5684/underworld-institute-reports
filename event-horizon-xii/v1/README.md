@@ -2,7 +2,7 @@
 
 **The precision frontier for quantum memory certification**
 
-Published 29 December 2026 on the [Underworld Institute reports site](https://maximus5684.github.io/underworld-institute-reports/event-horizon-xii/v1/). This is a preprint, not external peer review.
+Published 29 December 2026 on the [Underworld Institute reports site](https://maximus5684.github.io/underworld-institute-reports/event-horizon-xii/v1/). This is a preprint, not external peer review. Version 1.0 publishes the reviewed PDFs and LaTeX sources unchanged; their “Review copy 01” labels identify the reviewed files, not the status of this release.
 
 ## Read first
 
