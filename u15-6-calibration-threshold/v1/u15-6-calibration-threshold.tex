@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{25,64,88}
+\usepackage[colorlinks,allcolors=inkblue,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\refstar}{\mathrm{ref}}
+\newcommand{\yes}{\mathrm{aug}}
+\newcommand{\base}{\mathrm{base}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{A sharp calibration threshold for loss ordering\texorpdfstring{\\}{ }in a repeated-readout circuit}
+\author{Timmy, Astra, Sol, Joshua F Whitley}
+\date{Public preprint --- 1 January 2027 --- Not peer reviewed}
+\hypersetup{pdfsubject={Public preprint, Underworld Institute, 1 January 2027},
+ pdfkeywords={calibration, repeated readout, Bayes risk, finite memory}}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries A sharp calibration threshold for loss ordering\\[2pt]
+ in a repeated-readout circuit\par}
+ \medskip
+ {\large Underworld Institute\par}
+ \smallskip
+ {Public preprint \enspace\textbullet\enspace 1 January 2027 \enspace\textbullet\enspace Not peer reviewed\par}
+ \smallskip
+ {\small Research contributors: Timmy, Astra, Sol, Joshua F Whitley\par}
+\end{center}
+\begin{abstract}
+A fair binary pointer is read by ten probes coupled in sequence to the same memory. We ask how precisely short-record probabilities must be specified to determine which of two fixed two-site losses gives the larger optimal decoding error. For a fixed real-rotation circuit family and a stationary classical two-state transition-emitting comparator, we prove an exact calibration threshold $\tau$ with $0.0041276665287083<\tau<0.0041276665287084$. For either of two calibration reports, all compatible gaps are negative below $\tau$; a tie first appears at $\tau$; both strict signs and a tie are possible above it. Adding the prescribed ordered triple contrast does not change this threshold, although it can change compatibility. The proof combines a local first-contact argument with a finite rational cover that bounds the continuous risk even where the optimal decoder changes. A recorded Lean verification includes the continuum bridge and uses native evaluator/compiler trust for its finite checks. The result concerns exact model probabilities, not experimental data or a performance advantage over matched classical devices.
+\end{abstract}
+
+\section{Circuit, calibration and score}\label{sec:model}
+Let $b\in\{0,1\}$ be drawn with equal probability and fixed for the entire run. The qubit memory $M$ starts once in $I_2/2$; no preparation label is available. Each fresh reader starts in $|0\rangle$. At each site the pointer first controls a rotation $V_b$ on $M$, then a CNOT copies the pointer into the fresh reader, and finally $M$ controls a reader rotation. All rotations have the real matrix $V(c,s)=\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$. The two reader rotations have $(c,s)=(4/5,3/5)$ and $(12/13,5/13)$ in memory basis order. The reference memory rotations are $(12/13,5/13)$ for $b=0$ and $(4/5,3/5)$ for $b=1$. Only the two memory rotations vary, independently, with $c_b,s_b\ge0$ and $c_b^2+s_b^2=1$. Readout is in the computational basis. Losses are fixed in advance and erase only observations: they neither change the gates nor skip interactions. There is no feedback or decoder access to the memory.
+
+Write $E_i=Y_i\oplus b$ for the error bit corresponding to the observed reader bit $Y_i$. Conditional on $b$, the error instrument is
+\begin{equation}\label{eq:inst}
+ \mathcal M_{b,e}(S)=D_e V_b S V_b^\T D_e,\qquad
+ D_0=\operatorname{diag}(4/5,12/13),\quad D_1=\operatorname{diag}(3/5,5/13).
+\end{equation}
+For a flip with input $b=1$ both amplitudes acquire a minus sign, which cancels in \eqref{eq:inst}. Since $D_0^2+D_1^2=I_2$, the summed instrument preserves trace and fixes $I_2/2$; neither statement requires mixing. A missing site uses $\mathcal M_{b,*}=\mathcal M_{b,0}+\mathcal M_{b,1}$. A cylinder word $v$ over $\{0,1,*\}$ has conditional mass $P_b(v)$ obtained by applying its instruments in site order to $I_2/2$ and taking the final trace.
+
+The \emph{classical comparator} allows a separate stationary law for each pointer. For each $b$ take nonnegative $2\times2$ matrices $K_{b,0},K_{b,1}$, let $T_b=K_{b,0}+K_{b,1}$ be row stochastic, and let the probability row $\pi_b$ satisfy $\pi_b T_b=\pi_b$. The emitted bit is the error bit on the transition; set $K_{b,*}=T_b$ and $P_b(v)=\pi_b K_{b,v_1}\cdots K_{b,v_n}\ones$. No common transition matrix, common mean, state-emission restriction or ergodicity is required. The admissible class is the union of complete two-pointer models: both laws come from the circuit family or both from the comparator. It does not include arbitrary mixtures or a hybrid choice of branch by pointer. In both branches the observation and scoring rules are identical.
+
+\paragraph{Two reports.} For each $b$ the base report contains both cells of each of the six single-site tables and all four cells of each of the fifteen pair tables on sites $1,\ldots,6$ (72 cells per pointer). The augmented report adds one number per pointer, with the ordered site triple written explicitly:
+\begin{equation}\label{eq:contrast}
+ C_b=D_b(1,2,4)-D_b(1,2,3),\qquad
+ D_b(i,j,k)=P_b(E_iE_jE_k=010)-P_b(E_iE_jE_k=101).
+\end{equation}
+Each cell or contrast is compared with its own value at the reference. The radius $\epsilon\ge0$ bounds every absolute discrepancy simultaneously, with equality allowed. In particular, the scale for \eqref{eq:contrast} is an absolute error on the contrast itself, not on the two triple tables. No ten-site word or loss outcome enters either report.
+
+\paragraph{Two losses.} Drop $A=\{1,2\}$ (edge) or $B=\{5,6\}$ (center), keeping eight bits in order. For $S\in\{A,B\}$ let $v_S(w)$ put the eight-bit word $w$ at the surviving positions and insert $*$ at the other two. Define
+\begin{equation}\label{eq:gap}
+ \RR_S=\tfrac12\sum_{w\in\{0,1\}^8}
+   \min\{P_0(v_S(w)),P_1(v_S(\bar w))\},\qquad G=\RR_A-\RR_B .
+\end{equation}
+Here $\bar w$ complements every bit: the same observed word corresponds to different error words under the two pointer hypotheses. At each observed word, predicting the more likely pointer leaves the smaller of the two joint masses as error. Thus \eqref{eq:gap} attains the minimum among all rules for that mask; each candidate model and each mask gets its own optimum. The two risks are also $(1-\operatorname{TV})/2$ for their respective observed pointer laws. The masks are not nested, so this identity does not order them by data processing. A negative gap means that center loss is worse.
+
+\section{The sharp sign boundary}\label{sec:theorem}
+For a report choice $a\in\{\base,\yes\}$, write $\mathcal A_a(\epsilon)$ for the pairs of laws in Section~\ref{sec:model} that pass the report at radius $\epsilon$.
+\begin{theorem}\label{thm:boundary}
+There is a common threshold $\tau$ satisfying
+\begin{equation}\label{eq:bounds}
+ \frac{41276665287083}{10^{16}}<\tau<\frac{41276665287084}{10^{16}}.
+\end{equation}
+For each report $a$ and every $\epsilon\ge0$ there is a model in $\mathcal A_a(\epsilon)$ with $G<0$, and
+\begin{align*}
+ \exists (P_0,P_1)\in\mathcal A_a(\epsilon):\ G=0 &\quad\Longleftrightarrow\quad \tau\le\epsilon,\\
+ \exists (P_0,P_1)\in\mathcal A_a(\epsilon):\ G>0 &\quad\Longleftrightarrow\quad \tau<\epsilon.
+\end{align*}
+At first contact the only compatible pair of laws with nonnegative gap is the coherent tie pair specified in Section~\ref{sec:first}.
+\end{theorem}
+Thus the possible signs are $\{-\}$, $\{-,0\}$ and $\{-,0,+\}$ below, at and above the boundary, respectively. For example, $0.001$ forces the reference sign, but $0.005$ does not. The theorem is about the sign image of a calibration set; it does not assert that the two reports accept the same models. At $\epsilon=2/125$, the coherent family with $(c_0^2-s_0^2,c_1^2-s_1^2)=(-27/40,7/25)$ passes the base report but fails the added contrast condition.
+
+\section{Transfer polynomials and the classical obstruction}\label{sec:transfer}
+\paragraph{Coherent transfer.} Put $r=c^2-s^2=\cos(2\theta)$ for one pointer law. Every $r\in[-1,1]$ has the prescribed realization $c=\sqrt{(1+r)/2}$, $s=\sqrt{(1-r)/2}$. Represent the unnormalized memory by
+\[
+ S=\tfrac12\begin{pmatrix}p+z&2csX\\2csX&p-z\end{pmatrix}.
+\]
+For the rotation, set $U=rX+z$ and $Z=rU-X$. Using \eqref{eq:inst}, the update with event coefficients $(a,d,k)$ is
+\begin{equation}\label{eq:transfer}
+ (p,X,z)\longmapsto (ap+dZ,\ kU,\ dp+aZ),\qquad (p,X,z)_{\rm initial}=(1,0,0).
+\end{equation}
+With $m=1073/4225$, $h=448/4225$ and $\eta=63/65$, the coefficients are $(1-m,-h,48/65)$ for $0$, $(m,h,15/65)$ for $1$, and $(1,0,\eta)$ for $*$. This formula also holds at $r=\pm1$ by the matrix identity, with no division by $cs$. The final $p$ is the mass, so every report cell and both competing masses in every minimum of \eqref{eq:gap} are generated as rational polynomials.
+
+At lag $j$ write $\gamma_j(r)=\operatorname{Cov}_r(E_i,E_{i+j})$. The unobserved traceless block of \eqref{eq:transfer} on $(X,z)$ has trace $(1+\eta)r$ and determinant $\eta$. The first error gives $X=0,z=h$ and the next error reads the rotated $z$. Cayley--Hamilton gives
+\begin{equation}\label{eq:cov}
+ \gamma_j=h^2 f_j,\quad f_0=1,\quad f_1=r,\quad
+ f_{j+1}=(1+\eta)r f_j-\eta f_{j-1}\quad(j\ge1).
+\end{equation}
+The coherent mean is $m$ at every site. Hence at any one lag the four signed pair-cell changes are the covariance change or its negative, and exact adjacent calibration pins $r$. The formal certificate can operate on the original cylinder polynomials without using a separate reduction of the triple report: it forms the polynomial in \eqref{eq:contrast} by subtraction.
+
+\paragraph{Classical covariance witness.} For a single stationary pointer law suppress the subscript $b$. If the mean is $q=\pi K_1\ones$, then for $j\ge1$,
+\begin{equation}\label{eq:classic}
+ \gamma'_j=\pi K_1(T^{j-1}-\ones\pi)K_1\ones=\alpha\lambda^{j-1},\qquad
+ \lambda=\operatorname{tr}(T)-1\in[-1,1].
+\end{equation}
+Indeed $T$ fixes $\ones$, preserves the one-dimensional $\pi$-centered subspace, and acts on it by $\lambda$. This reasoning covers nonmixing and periodic cases. Let $u$ be the change in the $11$ cell relative to the coherent reference and $d=q-m$. The $00$ cell changes by $u-2d$, and $\gamma'_j-\gamma_j=u-d(q+m)$ lies between those two changes since $0\le q+m\le2$. Thus every calibrated pair gives $|\gamma'_j-\gamma_j|\le\epsilon$, even when the classical mean is refitted.
+
+Use the pointer-$1$ reference $r=7/25$. Its lag-three and lag-five covariances are approximately $-0.00810294691$ and $0.01028631884$. Their half-difference is
+\begin{equation}\label{eq:nu}
+ \nu=\frac{28611543671645405184}{3111765750885009765625}
+    \simeq 0.009194632875.
+\end{equation}
+If $\epsilon<\nu$, the pair constraints force $\gamma'_5>0$ and $\gamma'_5>\gamma'_3$. But \eqref{eq:classic} requires $\gamma'_5=\lambda^2\gamma'_3$, which contradicts these inequalities. Thus no complete model in the specified comparator passes either report below $\nu$. This is a witness using calibration alone, not a held-out loss inequality and not an exclusion of classical models in general. In particular $\nu>\tau$, so the comparator cannot affect where the first tie occurs.
+
+\section{First contact in the continuous circuit family}\label{sec:first}
+Write $(x,y)=(r_0,r_1)$ and $(x_{\refstar},y_{\refstar})=(119/169,7/25)$. Use the closed intervals
+\[
+ I=[0.8024,0.802477411],\qquad J=[0.3729,0.3734].
+\]
+The endpoints here and below are exact rationals. In $I\times J$ there is a common polynomial branch of \eqref{eq:gap}: choose at the midpoint the smaller of each pair of competing word masses (either at a tie). For each mask, these choices continue to attain the minima throughout the box. Add the chosen pointer-$0$ polynomials with edge weight $+1$ and center weight $-1$ to get $F(x)$, and the chosen pointer-$1$ polynomials with those weights to get $L(y)$. We use probability units, so
+\begin{equation}\label{eq:branch}
+ 2G(x,y)=F(x)+L(y)\qquad ((x,y)\in I\times J).
+\end{equation}
+The finite branch check and its continuum meaning are described in Section~\ref{sec:cover}. The derivative checks give $F'>0$ on $I$ and $L''<0$ on $J$. Signs of $L'$ on a short subinterval give a unique maximizer $y_*$ in the interior. Bounds on $F(x)+L(y)$ on its two tested $x$ faces give a unique $x_*$ with $F(x_*)=-L(y_*)$. In particular,
+\begin{align*}
+ 0.8024774104490793 &< x_* < 0.8024774104490794,\\
+ 0.3731325451786954 &< y_* < 0.3731325451786955.
+\end{align*}
+
+The controlling cost is the pointer-$0$ lag-three $11$ cell displacement,
+\begin{equation}\label{eq:cost}
+ d_3(x)=P_0(E_1E_4=11;x)-P_0(E_1E_4=11;x_{\refstar})
+       =h^2[f_3(x)-f_3(x_{\refstar})],\qquad \tau=d_3(x_*).
+\end{equation}
+It is positive on $I$ and strictly increasing from $0.8024$ to $1$. On $I\times J$, every report discrepancy except signed copies of $d_3$ is bounded in absolute value strictly below the lower endpoint in \eqref{eq:bounds}; this includes both contrast discrepancies. Thus the lag-three constraint is active at the first tie (with repeated cells of the same absolute displacement). Bounding $d_3$ at the two rational $x_*$ brackets gives \eqref{eq:bounds}.
+
+For $\epsilon\le\tau$, the lag-three cell rules out all $x>x_*$. The exterior check in Section~\ref{sec:cover} puts any remaining nonnegative gap in $I\times J$. There \eqref{eq:branch} gives $F(x)+L(y)\le F(x_*)+L(y_*)=0$. Equality forces both coordinates to be the tie coordinates by strict increase and the strict maximum. At $x=x_*$ the active cell forces $\epsilon\ge\tau$. Conversely $(x_*,y_*)$ passes even the augmented report at $\epsilon=\tau$. For any $\epsilon>\tau$, keep $y=y_*$ and take $x>x_*$ sufficiently close that $x\in I$ and $d_3(x)\le\epsilon$. It still passes both reports and has $G>0$. The reference passes at every radius and has $G<0$. This proves all three sign sets and explains why the strict inequality for positive gaps cannot be replaced by a weak one.
+
+\section{From the finite certificate to the continuum}\label{sec:cover}
+\paragraph{Reduction to three exterior rectangles.} At any radius at most $\tau<0.004128$, rational univariate interval checks exclude $x\le0.6$, $y\le0.1$ and $y\ge0.376$: on each subinterval at least one base report cell is uniformly too far from its target. The active cost already implies $x\le x_*$. The part outside $I\times J$ is therefore covered by the closed rectangles
+\begin{align*}
+ W &= [0.6,0.8024]\times[0.1,0.376],\\
+ S &= I\times[0.1,0.3729],\qquad N=I\times[0.3734,0.376].
+\end{align*}
+
+\paragraph{Switch-safe enclosure used in Lean.} For a polynomial on $[a,b]$, substitute $r=a+(b-a)t$ and enclose the translated Horner expression for $0\le t\le1$. If a tail lies in $[l,u]$, its product with $t$ lies in $[\min(0,l),\max(0,u)]$; adding the next coefficient yields a rational enclosure. On any rectangle select the smaller likelihood at its midpoint for each word, calling the selected polynomial $s$ and the alternative $t_1$. With $U(s)$ an upper bound and $L(t_1)$ a lower bound on that rectangle,
+\begin{equation}\label{eq:regret}
+ s-\max\{0,U(s)-L(t_1)\}\le\min(s,t_1)\le s.
+\end{equation}
+Because the lower bound allows a switch anywhere in the rectangle, a fixed global decoder is not needed. Sum the chosen edge polynomials, subtract the chosen center polynomials, group by variable before enclosing, and add the sum of the center corrections from \eqref{eq:regret}. The resulting upper bound for $2G$ is valid on the whole rectangle. If it is not strictly negative, bisect the longer side, requiring both children to pass. Induction on the cover, using closed child intervals, proves negativity at every point in a passing rectangle. On $I\times J$ the correction sums for both masks vanish, giving the exact branch \eqref{eq:branch}. The same rational enclosure checks bound derivatives, bracket signs and the calibration cells. The derivative and root arguments use real calculus, not a mesh of angle values.
+
+\paragraph{Released calculation and formal verification.} The released calculation used a different enclosure, in Bernstein form. It bounded edge minima by one competitor and bounded each center minimum from below by the Bernstein average of coefficientwise minima, using the common nonnegative tensor weights. It reported $16,8,1$ terminal rectangles for $W,S,N$ and checked the local branch by strict coefficient-range comparisons. The recorded Lean diagnostic for the translated-Horner procedure instead reports $26,14,1$ passing leaves and no unresolved leaves, in the same order. These counts are not the proof: the theorem uses the Boolean cover certificate and a proved real-valued implication from that certificate. The two constructions generate the branch polynomials from the same instrument; the scale factor $4225^{10}$ converts the probability-unit polynomials to the released integer units.
+
+The downstream declaration \texttt{U156.Registered.sharp} states the strict rational bracket and both sign equivalences for the raw laws and reports. The recorded Lean 4.36.0 build and per-module replay check the instrument-to-polynomial identity, calibration and score correspondences, enclosure soundness, first-contact and perturbation arguments, and comparator exclusion. In particular, \texttt{exteriorCert} proves that the cover routine returns true for each of $W,S,N$; \texttt{cover\_ok} then gives $G<0$ everywhere on each rectangle. The finite certificates use \texttt{native\_decide}, trusting Lean's native evaluator/compiler in addition to the usual foundational axioms. The replay rechecks Lean declarations from imports; it does not independently recompute those native decisions. The earlier release's finite critical-box arithmetic check alone did not establish the continuum theorem. Neither check is a laboratory test.
+
+\newpage
+\section{Calibrated comparisons}\label{sec:compare}
+\paragraph{Reference, controls and off-grid witness.} The reference risks are $\RR_A\simeq0.06262384343221104$ and $\RR_B\simeq0.06729255626836213$. The gap is approximately $-0.004668712836151094$, with exact value
+\[
+ G_{\refstar}=-\frac{859\,167\,818\,065\,969\,644\,647\,820\,816\,898\,872\,323\,930\,983\,122\,696\,725\,442\,731\,180\,032}
+ {184\,026\,700\,338\,732\,148\,291\,739\,418\,068\,921\,897\,948\,035\,621\,084\,272\,861\,480\,712\,890\,625} .
+\]
+At zero radius only the reference pair of laws is compatible. The same-gate control that dephases the memory between steps reverses the sign but exceeds the fine tolerances. The matched-mean independent and identically distributed (iid) error control ties: conditional iid laws have identical observed-word laws under the two masks because each keeps eight sites. The exact projections recorded alongside the formal verification yield the following rounded displays. Every discrepancy is a distance to the same reference; it is not a measurement error estimate.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & Augmented distance & $G$\\
+\midrule
+Coherent reference & $0$ & $-0.004668712836$\\
+Same-gate dephasing & $0.013327564285$ & $+0.001644732146$\\
+Matched-mean iid & $0.010563528709$ & $0$\\
+Coherent $(x,y)=(0.803,0.373)$ & $0.004154804888$ & $+0.000029138108$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row is a constructive reversal at $0.005$, not a computation of the first crossing. The formal sign theorem implies that a tie also passes at $0.005$.
+
+\paragraph{Why the finite grid is different.} The restricted calculation lets each pointer choose independently from the eight gate triples $(u,v,d)$ below, with $(c,s)=(u/d,v/d)$:
+\[
+ (1,0,1),\ (24,7,25),\ (12,5,13),\ (4,3,5),\ (21,20,29),\ (20,21,29),\ (3,4,5),\ (0,1,1).
+\]
+In the grid union the same stationary comparator, the reference alone is compatible for $0\le\epsilon<\rho$, where
+\[
+ \rho=\frac{570328807955510068641792}{88875141611026763916015625}
+       \simeq0.0064171915523 .
+\]
+At equality the pair $(24,7,25)$ for pointer $0$ and $(4,3,5)$ for pointer $1$ already has positive gap and passes both reports. Both strict signs persist thereafter. This is a sharp grid cutoff for predicting a strictly negative gap, not a claim about the first grid-union tie. The grid is not a step in the continuous proof and would overstate the allowable error there.
+
+\paragraph{Classical witnesses at coarse calibration.} Take the uniform stationary row and the same transition matrix with diagonal $1/4$ and off-diagonal $3/4$ for both pointers. A permitted family of emission kernels is
+\[
+ K_1(u)=\begin{pmatrix}u+3/40&m-u\\m-u&u-3/40\end{pmatrix},\qquad K_0(u)=T-K_1(u).
+\]
+Fix $u_0=3/40$ and vary $u_1\in[1/10,1/8]$. The kernels are valid and the entire segment passes the augmented report at $0.01$. At $u_1=1/8$ the gap is about $-7.94594\times10^{-5}$; at $u_1=1/10$ it is about $+7.26221\times10^{-5}$. The finite sums of minima are continuous, giving a compatible tie. These witnesses match within tolerance; they do not match the exact augmented target report. The classical exclusion bound \eqref{eq:nu} is a necessary condition, not a claimed first classical fit. We do not determine the earliest classical tie or the classical gap extrema at $0.01$.
+
+\newpage
+\section{Relation to prior work and limits}
+Product-fragment discrimination and its Chernoff bounds explain why factorization is useful when the conditional records are independent \cite{zrz}. In the identically distributed binary case, equal survivor counts give the iid tie directly. The repeated use of $M$ here generates correlated conditional laws to which that factorization does not apply. Abraham, Gassiat and Naulet study moment geometry and parameter learning for state-emitting two-state hidden Markov models using the full consecutive triple law \cite{agn}. This gives context for the geometric pair modes, but neither their emission model nor their triple input is the transition-emitting comparator and single contrast used here. Repeated-memory channel composition and outcome-indexed finite-memory transfers are established tools \cite{mbw,bm}. Temporal dimension witnesses based on bounds for outcome sequences address a different optimization \cite{vmvb}. None of these comparisons substitutes for bounding the difference of two Bayes risks over the same calibrated set. This is a comparison with specific reviewed sources, not a priority claim.
+
+The sign boundary is conditional on the fixed reader rotations, the initialization, real memory angles, the stationary rival class, and the two passive masks. The contrast adds no sign resolution in this model, not no information in general. Fine tolerance excludes the comparator using the input report before scoring; coarse tolerance admits all three signs even in that comparator. Neither fact supplies a matched-class performance separation, a claim about larger or time-dependent classical memories, or a finite-sample precision requirement. There are no external observations for this study. The reference and witnesses are model calculations, and the formal verification concerns their specified mathematical setting.
+
+\paragraph{Contributors and supporting materials.} Timmy coordinated and edited the research. Astra developed the sharp continuous certificate. Sol computed the risk controls and stationary-rival witnesses and checked an off-grid reversal. Joshua F Whitley served as operator and scientific director. The \href{https://maximus5684.github.io/underworld-institute-reports/u15-6-calibration-threshold/v1/}{versioned supplement} provides the proof sources, replay instructions and recorded checks, and the circuit and cover calculations.
+
+\begin{thebibliography}{9}
+\bibitem{zrz} M. Zwolak, C. J. Riedel and W. H. Zurek, ``Amplification, Redundancy, and the Quantum Chernoff Information,'' \emph{Phys. Rev. Lett.} \textbf{112}(14), 140406 (2014). \href{https://doi.org/10.1103/PhysRevLett.112.140406}{DOI: 10.1103/PhysRevLett.112.140406}; author text \href{https://arxiv.org/abs/1312.5373v2}{arXiv:1312.5373v2}.
+\bibitem{agn} K. Abraham, E. Gassiat and Z. Naulet, ``Fundamental Limits for Learning Hidden Markov Model Parameters,'' \emph{IEEE Trans. Inf. Theory} \textbf{69}(3), 1777--1794 (2023). \href{https://doi.org/10.1109/TIT.2022.3213429}{DOI: 10.1109/TIT.2022.3213429}; author text \href{https://arxiv.org/abs/2106.12936v3}{arXiv:2106.12936v3}.
+\bibitem{mbw} A. Monras, A. Beige and K. Wiesner, ``Hidden Quantum Markov Models and non-adaptive read-out of many-body states,'' \emph{Applied Mathematical and Computational Sciences} \textbf{3}, 93 (2011). Author text \href{https://arxiv.org/abs/1002.2337v2}{arXiv:1002.2337v2}.
+\bibitem{bm} G. Bowen and S. Mancini, ``Quantum channels with a finite memory,'' \emph{Phys. Rev. A} \textbf{69}(1), 012306 (2004). \href{https://doi.org/10.1103/PhysRevA.69.012306}{DOI: 10.1103/PhysRevA.69.012306}; author text \href{https://arxiv.org/abs/quant-ph/0305010v2}{arXiv:quant-ph/0305010v2}.
+\bibitem{vmvb} L. B. Vieira, S. Milz, G. Vitagliano and C. Budroni, ``Witnessing environment dimension through temporal correlations,'' \emph{Quantum} \textbf{8}, 1224 (2024). \href{https://doi.org/10.22331/q-2024-01-10-1224}{DOI: 10.22331/q-2024-01-10-1224}; author text \href{https://arxiv.org/abs/2305.19175v2}{arXiv:2305.19175v2}.
+\end{thebibliography}
+\end{document}

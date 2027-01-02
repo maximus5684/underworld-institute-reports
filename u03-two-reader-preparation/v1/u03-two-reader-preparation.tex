@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Feasibility and preparation cost in a calibrated two-reader qubit instrument},pdfauthor={Timmy; Astra; Sol; Joshua F Whitley},pdfsubject={Underworld Institute preprint v1.0 -- not peer reviewed}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small U03-3 / U03-4}
+\fancyhead[R]{\small Preprint v1.0 --- not peer reviewed}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eY}{\mathbf e_y}
+\newcommand{\refw}{w_+}
+\newcommand{\cost}{D}
+\newcommand{\qual}{\mathcal Q}
+\newcommand{\fit}{\mathcal F}
+\newcommand{\muval}{\tfrac37}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Feasibility and preparation cost in a\\[3pt] calibrated two-reader qubit instrument\par}
+\medskip
+{\small Underworld Institute preprint v1.0 --- not peer reviewed\par}
+{\small 1 January 2027\par}
+\end{center}
+
+\begin{abstract}
+Two fixed local readers interrogate a pair of incoming qubits that interact simultaneously with a system qubit. For a fixed preparation cap and exact calibration rebuilt at each signed coupling imbalance, qualifying preparations exist precisely up to an attained imbalance cutoff, strictly between $0.1730852541153247$ and $0.1730852541153248$ in magnitude. No positive-partial-transpose or separable preparation qualifies, although a separable preparation always matches calibration. At the four fixed settings $\delta=\pm4/25,\pm17/100$, both the unrestricted and zero-symmetric-cross-moment classes qualify, but permitting the moment strictly reduces the attained minimum preparation cost. The score-maximizing reference has zero symmetric cross moment; that does not make the restriction cost-neutral. These are mathematical results for a finite-dimensional instrument, not measurements of a physical device.
+\end{abstract}
+
+\section{One instrument, two questions}
+The two readers are scored on the \emph{same} balanced input direction, chosen to maximize their joint success. A measurement can pass this joint criterion while one reader fails its own cut. Exact calibration leaves degrees of freedom that redistribute contrast between the two readers without changing their joint success at fixed values of the other moments. We first ask \emph{whether} any source qualifies at a fixed cap as the imbalance varies (U03-3). We then ask \emph{how little} preparation cost suffices at two passing magnitudes, with and without a particular unfitted moment (U03-4).
+
+\section{Source, pulse and calibration}\label{sec:model}
+Use qubits $S,A,B$ in that order and the Pauli convention $Y_{01}=-\ii$. Write $X Z$ for $X\otimes Z$ on $AB$ when no subscripts appear. Put $a=9/20$, $\eta=49/50$, $\tau=(I+aX)/2$. An eligible source is a real symmetric $AB$ density matrix $w$ with both marginals $\tau$, satisfying
+\begin{equation}\label{eq:source}
+ w\succeq I_4/40,\qquad \cost(w)=\tfrac12\|w-\tau\otimes\tau\|_1\le 3/8.
+\end{equation}
+The norm is the trace norm, not an entanglement measure or a distance optimized over product references. Each candidate uses one $w$ for the entire switch and input menu at the chosen setting. The incoming state is $\rho(R)\otimes w$ with $\rho(R)=(I+R\cdot\sigma)/2$, $\sigma=(X,Y,Z)$, $\|R\|\le1$.
+
+For real $\delta\in[-1,1]$ and switches $h_A,h_B\in\{0,1\}$ use
+\begin{align}
+ H_A&=\tfrac\pi8(1+\delta)(2X_S+Z_S)Z_A,&
+ H_B&=\tfrac\pi8(1-\delta)(2X_S-Z_S)Z_B,\nonumber\\[-2pt]
+ U_h&=\exp[-\ii(h_AH_A+h_BH_B)].\label{eq:pulse}
+\end{align}
+In $11$ the sum is exponentiated once: this is not an ordered product. The isolated pulses use the same changed couplings. At the output each arm has the fixed three effects $E_i=\lambda_i(I+iY)$ for the real stamp $i\in\{-1,0,1\}$, with $\lambda_{\pm1}=\eta/2$, $\lambda_0=1-\eta$. Stamp zero is blank.
+
+\paragraph{The reference and the tie.} Let $G_\pm$ be the rank-one joint $+1$ projector of the commuting Pauli products $\pm XZ,\mp ZX$, whose product is $-YY$. The reference is $w_+=I_4/40+a\lvert++\rangle_X\langle++\rvert+aG_+$, with $\lvert++\rangle_X$ the product of the positive $X$ eigenstates. At each signed $\delta$, apply \eqref{eq:pulse} to the reference at \emph{that same setting}. For each of $R=0,\pm\mathbf e_x,\pm\mathbf e_y,\pm\mathbf e_z$, require equality of (i) the full isolated $S+$active-arm outputs; (ii) every unnormalized conditional $S$ matrix indexed by both stamps in $00,10,01$; and (iii) the reduced $S$ output in $11$. The matrices in (ii) are the partial traces after contraction with the effects, not normalized states or stamp probabilities alone. No resolved $11$ stamp cell is fitted. Denote the eligible and matched set by $\fit_\delta$.
+
+\subsection{Exact calibration fibre}
+The only free Pauli coordinates under reality and both marginal equations are $XX$, $YY$, $ZZ$, $XZ$ and $ZX$. The idle signed stamp product is $\eta^2\langle YY\rangle$ and pins $\langle YY\rangle=-a$. Write
+\begin{equation}\label{eq:fibre}
+4w=II+a(XI+IX-YY)+c\,XX+t(XZ-ZX)+b(XZ+ZX)+\zeta\,ZZ.
+\end{equation}
+The tilt $t=(\langle XZ\rangle-\langle ZX\rangle)/2$ is antisymmetric and $b=(\langle XZ\rangle+\langle ZX\rangle)/2$ is symmetric. The remaining moments are $c=\langle XX\rangle$ and $\zeta=\langle ZZ\rangle$. The reference has $(c,t,b,\zeta)=(a,a,0,0)$. Differences in \eqref{eq:fibre} vanish upon contraction with any idle arm effect in $\operatorname{span}\{I,Y\}$. Since an idle arm does not evolve, this gives the full ties in (ii). The active marginal gives (i).
+
+For (iii), put
+\begin{gather}\label{eq:axes}
+ A_0=\sqrt{4+\delta^2},\quad B_0=\sqrt{1+4\delta^2},\quad
+ r=\pi A_0/4,\quad s=\pi B_0/4,\nonumber\\
+ u=(2,0,\delta)/A_0,\quad v=(2\delta,0,1)/B_0.
+\end{gather}
+In $AB$ computational $Z$ order the four controlled blocks are $P,Q,Q^\dagger,P^\dagger$ with $P=\exp(-\ii r u\cdot\sigma)$ and $Q=\exp(-\ii s v\cdot\sigma)$. Tracing both arms retains only their $Z$ diagonal. The Bloch map is the mixture with weights $(1+\zeta)/2,(1-\zeta)/2$ of the paired rotation maps
+\[
+ L(u,r)=\cos(2r)I_3+[1-\cos(2r)]uu^\top .
+\]
+The second map $L(v,s)$ is defined likewise. The seven inputs determine the full map. For $|\delta|<1$ the two fixed lines differ since $(v\times u)_y=2(1-\delta^2)/(A_0B_0)>0$ and neither transverse cosine is one. Thus $\zeta=0$ even when the scalar $Y$ gains coincide. At $|\delta|=1$ the maps agree and $\zeta$ is free subject to eligibility; the idle reader then scores exactly $\eta/2=49/100$. These arguments establish both directions of the calibration equivalence: for states with the specified reality and marginals, the tie is exactly $\langle YY\rangle=-a$ and $(\zeta=0\text{ or }|\delta|=1)$.
+
+\section{Held-out scoring}\label{sec:scores}
+Define $z=u\cdot v=5\delta/(A_0B_0)$, $V=\sin r\cos s$, $W=\cos r\sin s$, and $K=\sin r\sin s\,(v\times u)_y$. Set
+\begin{equation}\label{eq:de}
+ d=aVu+tK\eY,\qquad e=aWv+bK\eY,\qquad
+ j=\tfrac12[(c-a)\cos(2s)-(c+a)\cos(2r)].
+\end{equation}
+In the simultaneous shot $11$, the single flip of arm $A$ contracts $QP$ and $PQ$ against its real coherences $(a\pm(t+b))/4$. Their Pauli vectors in the $-\ii\sigma$ convention are $Vu+Wv\pm K\eY$. Arm $B$ uses $Q^\dagger P,PQ^\dagger$ and coherences $(a\pm(b-t))/4$, yielding the opposite $W$ and cross-product contributions. The double flips have opposite signs and coherences $(c+a)/4,(c-a)/4$. Contracting with the $Y$ effects therefore gives, on $\rho(R)$, the probability of the two real stamps $i,l$:
+\begin{equation}\label{eq:law}
+ \lambda_i\lambda_l\bigl[1+i(d+e)\cdot R+l(d-e)\cdot R+ilj\bigr].
+\end{equation}
+For equally likely inputs $+n,-n$ on the unit sphere, a reader succeeds iff its stamp equals the input sign. Joint success requires both successes on one trial. Blanks fail for that reader, but its partner's blank does not remove the trial from either denominator. Thus
+\begin{equation}\label{eq:rates}
+ P_{A,B}(n)=\frac\eta2[1+(d\pm e)\cdot n],\qquad
+ J(n)=\frac{\eta^2}{4}(1+j+2d\cdot n).
+\end{equation}
+A qualifying $w\in\fit_\delta$ has a unique \emph{oriented} joint maximizer $n_*=d/m$, with $m=\|d\|>0$ (if $m=0$, uniqueness fails). Both $P_A(n_*)$ and $P_B(n_*)$ must be at least $7/10$, $J(n_*)$ must be at least $11/20$, and $J(n_*)-J(v')$ must be at least $1/100$ for each unit $v'$ with $n_*\cdot v'\le \cos(\pi/9)$, including the angular boundary. Write $\qual_\delta$ for the qualifying set. The two individual cuts are equivalent to
+\begin{equation}\label{eq:readercut}
+ m-\frac{|a^2VWz+btK^2|}{m}\ge\mu,\qquad
+ m=\sqrt{a^2V^2+t^2K^2},\qquad \mu=3/7.
+\end{equation}
+They imply $m\ge\mu$, so the least loss outside $20^\circ$ is $\eta^2m(1-\cos(\pi/9))/2>1/100$. U03-4's strict loss test thus selects the same sources as the weak inequality used in U03-3. The joint cut remains separate.
+
+Reflection $\delta\mapsto-\delta$ is implemented on the comparison by swapping the source arms and conjugating with $X\otimes X$. This fixes $w_+$ and sends $b\mapsto-b$ at fixed $t$; the corresponding directions reflect by $(R_x,R_y,R_z)\mapsto(R_x,R_y,-R_z)$ and the reader roles interchange. It is a bijection between signed settings, not a valid averaging operation at one nonzero setting. At fixed $\delta$, simultaneous reversal of $(t,b)$ preserves cost and the tests, with the $y$ coordinate of the maximizing direction reversed.
+
+\section{Feasibility at the fixed cap (U03-3)}\label{sec:boundary}
+Write $M(y)=\sqrt{a^2V^2+y^2K^2}$ at a given setting and define the even envelope via its value at $x=|\delta|$:
+\begin{equation}\label{eq:envelope}
+ F(x)=M(a)-\frac{a^2|VWz|}{M(a)}.
+\end{equation}
+\begin{theorem}[Attained cutoff and separable exclusion]\label{thm:boundary}
+There is a unique $\delta_*\in[0,1/5]$ with $F(\delta_*)=3/7$, and
+\[
+ 0.1730852541153247<\delta_*<0.1730852541153248.
+\]
+For every real $|\delta|\le1$, $\qual_\delta\ne\varnothing$ iff $|\delta|\le\delta_*$. The same reference $w_+$ qualifies throughout this closed range; at equality its weaker individual score is $7/10$ and its joint score is strictly above $11/20$. No member of $\qual_\delta$ is separable over complex product states or positive under partial transpose (PPT). Nevertheless the eligible separable, PPT midpoint $(w_++w_-)/2$ belongs to $\fit_\delta$ at every setting. Over all $w\in\fit_\delta$ at a unique oriented joint maximum, even without assuming the score floors, the exact maximum of the weaker individual score is $\eta(1+F(|\delta|))/2$, attained by $w_+$.
+\end{theorem}
+
+\clearpage
+\paragraph{Geometry of the bound.}
+Test the shifted positive matrix $w-I_4/40$ with $X\otimes(I\pm Z)$, bounded above by $I\otimes(I\pm Z)$. Their expectations give $a\pm(t+b)\le2a$; exchanging arms gives the other pair $a\pm(b-t)\le2a$. Equivalently $|t|+|b|\le a$. Put $y=|t|$ and $R_0=|VWz|$. The reverse triangle inequality bounds the left side of \eqref{eq:readercut}, for $M(y)>0$, by
+\[
+ B(y)=\frac{a^2(V^2-R_0)+ayK^2}{M(y)},\qquad
+ B'(y)=\frac{a^2K^2[(a-y)V^2+yR_0]}{M(y)^3}\ge0.
+\]
+Thus the symmetric moment's potential bias repair cannot compensate for the loss from reducing the antisymmetric tilt when the objective is the weaker score. At $t=\pm a,b=0$, the bound is exactly \eqref{eq:envelope}. Both states $w_\pm=I_4/40+a\lvert++\rangle_X\langle++\rvert+aG_\pm$ satisfy the floor, and the trace-distance formula below gives $D(w_\pm)=(180+\sqrt{99^2+360^2})/1600<3/8$. The midpoint costs $9/40$ and equals a mixture of white noise, the $+X,+X$ product, and the two opposite-$Y$ products with weights $1/10,9/20,9/40,9/40$. These states all match by \eqref{eq:fibre}. The independent product $\tau\otimes\tau$ itself misses the idle $YY$ tie.
+
+\paragraph{PPT and separability.}
+In real Bell order $(\Phi^+,\Psi^-,\Psi^+,\Phi^-)$, the first two coordinates of $4w^{T_B}$ have diagonals $1-a\pm(c+\zeta)$ and off-diagonal $-2t$. Positivity of this principal block forces $|t|\le(1-a)/2=11/40$, including when $\zeta$ is free. Since $|V|\le1/\sqrt 2$ and $|K|\le1$, this gives $m^2\le283/1600<9/49$. Even the mean reader score then fails. Every complex product density matrix has positive partial transpose, as does every convex combination; no converse criterion is needed. Neither the calibration tie nor the absence of a qualifier above the cutoff rules out separable \emph{matches}.
+
+\paragraph{Crossing, attainment, and no re-entry.}
+Use $x=|\delta|\ge0$. The identity $M(a)=a\sin r\sqrt{1-\sin^2s\,z^2}$ shows strict decrease on $[0,1/5]$: $\sin r$ decreases, and $\sin s$ and $z$ increase. The penalty is
+\[
+ \frac{a^2|VWz|}{M(a)}=\frac{a(-\cos r)z\sin(2s)}{2\sqrt{1-\sin^2s\,z^2}}.
+\]
+Here $z\sin(2s)$ increases: for $0<x\le1/5$, $(\log z)'\ge83/20$ and $(\log\sin(2s))'\ge-2\pi/5$, from the explicit axes and angles. The other factors are nonnegative and increasing. Hence $F$ is continuous and strictly decreasing on this initial interval. Outward real bounds give opposite strict signs of $F-3/7$ at the two displayed decimal rationals. For $1/5\le x\le1$, $z^2\ge625/2929$ and $\sin^2s\ge1/2$, giving $m^2\le M(a)^2\le423873/2343200<9/49$. No monotonicity outside the initial interval is needed. Up to the crossing, $w_+$ meets both reader cuts, the automatic loss bound, and the joint cut: $m\ge\mu$ and $j=-a\cos(2r)\ge-a\cos(2r(1/5))$ give $J>0.55393$. This proves attainment at the root and excludes all later windows.
+
+\clearpage
+\section{The cost of setting the symmetric moment to zero (U03-4)}\label{sec:cost}
+The feasibility theorem maximizes a score at an imposed cost cap; it does not minimize cost at a required score. In particular $w_+$ has $b=0$ and maximizes the weaker score, but the cheaper preparation need only meet the cuts. Restricting $b=0$ is not restricting to separable states, and the cost comparison is not with a single state obtained by deleting $b$. Define, when nonempty,
+\[
+ D_{\mathrm{free}}(\delta)=\min_{w\in\qual_\delta}D(w),\qquad
+ D_0(\delta)=\min_{w\in\qual_\delta,\ b=0}D(w).
+\]
+\begin{theorem}[Strict attained budget comparison]\label{thm:cost}
+For each real $\delta$ with $|\delta|=4/25$ or $|\delta|=17/100$, the reference $w_+$ qualifies with $b=0$. Both minima are attained and $D_{\mathrm{free}}(\delta)<D_0(\delta)$. In particular every unrestricted minimizer has $b\ne0$. The rational witnesses below qualify and obey the strict upper bounds in their column, with $b$ of the same sign as $\delta$; the last column bounds \emph{every} qualifying $b=0$ source strictly from below. All terminating decimals are exact rationals.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$|\delta|$ & Witness $(c,t,|b|)$ & Witness $D<$ & All $b=0$ qualifiers $D>$\\
+\midrule
+$4/25$   & $(.424,.4427,.0009)$  & $.34067146$  & $.34111436$\\
+$17/100$ & $(.441,.4475,.0011)$ & $.344058207$ & $.34457377$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Strict comparison without identifying the minimizers}
+At these settings $\zeta=0$. In the Bell basis used above, the shifted floor and half trace distance reduce to
+\begin{align}
+ \mathcal M=4(w-I_4/40)&=
+ \begin{pmatrix}3a+c&-2t&2a&0\\-2t&3a-c&0&0\\2a&0&a+c&2b\\0&0&2b&a-c\end{pmatrix}\succeq0,\label{eq:bell}\\
+ 4D&=\max\{a,\sqrt{(c-a^2)^2+4t^2}\}
+      +\max\{a,\sqrt{(c-a^2)^2+4b^2}\}.\label{eq:dist}
+\end{align}
+For the distance, use the two blocks of $4(w-\tau\otimes\tau)$, not those of the floor test $\mathcal M$. They have eigenvalues $a\pm\sqrt{(c-a^2)^2+4t^2}$ and $-a\pm\sqrt{(c-a^2)^2+4b^2}$. A small $b$ can leave the second term of the cost unchanged while still tightening the floor.
+
+Work first at $\delta>0$ among the stated settings, and write $g=a^2V^2$, $k=K^2$, $p=-a^2VWz$. Here $k,p>0$ and $0<g<\mu^2$. The reader test is $m\ge\mu$ and $|kbt-p|\le m(m-\mu)$ with $m=\sqrt{g+kt^2}$. On $b=0$, the weaker contrast $m-p/m$ increases in $|t|$. Outward bounds give $m-p/m<\mu$ at $|t|=.4434,.4483$ respectively, so restricted qualifiers exceed the respective $|t|$ cutoff. The leading three Bell coordinates require $-a<c\le a$ and
+\[
+ t^2\le \phi(c)=\frac{(3a-c)(3a+c-4a^2/(a+c))}{4}.
+\]
+The strict lower endpoint follows from the nonzero $2a$ entry, and the inequality is its Schur complement test. As $\phi'(c)=-c/2+4a^3/(a+c)^2\ge a/2$, the tilt cutoffs force $c>.4257,.443$ respectively. These inequalities in \eqref{eq:dist} give the universal lower bounds in the table, with either sign of $t$ and every allowed retuning of $c$.
+
+For the rational witnesses, floor certificates, \eqref{eq:dist}, and outward score bounds verify the cuts and tabulated upper bounds. The reference passes by Theorem~\ref{thm:boundary}.
+
+\paragraph{Attainment.} The fibre is closed and its moments bounded. The reader cuts enforce $m\ge\mu>0$ (unique maximizer, automatic angular cut). The reader, joint, floor and cost inequalities then give two nonempty compact sets, so the continuous cost attains both minima. The margins in the table imply gaps exceeding $.000442900$ and $.000515563$, respectively. Reflection gives the negative settings with the same controls. Neither rational witness is asserted to minimize.
+
+\subsection{Sharper analytical cost enclosures}\label{sec:sharp}
+The following sharpen the strict comparison at these same four settings; they are outward enclosures from an analytical optimality proof with rational certificates, not the numbers verified in Lean's cost theorem.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$|\delta|$ & $D_{\mathrm{free}}(\delta)$ & $D_0(\delta)$\\
+\midrule
+$4/25$ & $[.340529488775,.340529488776]$ & $[.341169798250,.341169798251]$\\
+$17/100$ & $[.343897001666,.343897001667]$ & $[.344678462573,.344678462574]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the positive settings reduce to $t\ge0$ by reversing $(t,b)$ together. Use the least tilt allowed by the mean or weaker-reader cut, respectively, with $t_*=\sqrt{(m_*^2-g)/k}$ and
+\[
+ \begin{array}{lll}
+ \text{free:}&m_*=\mu,& b_*=p/(kt_*);\\
+ \text{restricted:}&m_*=(\mu+\sqrt{\mu^2+4p})/2,& b_*=0.
+ \end{array}
+\]
+Set $c_*$ at the floor boundary: for $c<a$, with $E=a+c-4b^2/(a-c)>0$, the remaining Schur test is
+\[
+ H(c,t,b)=3a+c-4t^2/(3a-c)-4a^2/E\ge0.
+\]
+At $t_*,b_*$, opposite endpoint signs and positive other pivots locate roots of $H=0$ in the following intervals. The reader cut is attained algebraically, while the joint and cap tests have certified strict slack.
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+$|\delta|$ & Slice & Root bracket for $c_*$ & $J$ strictly above\\
+\midrule
+$4/25$ & free & $[.42300037789361,.42300037789364]$ & $.55095248$\\
+       & zero & $[.42603032797124,.42603032797127]$ & $.55150301$\\
+$17/100$ & free & $[.44005575999953,.44005575999955]$ & $.55284962$\\
+         & zero & $[.44378561991682,.44378561991685]$ & $.55351418$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To rule out a cheaper source that uses larger $t$ but reduces $b$ and perhaps $c$, test any competitor's $\mathcal M$ on the candidate null vector $(1,\xi,\upsilon,\omega)$, where
+\[
+ \xi=\frac{2t_*}{3a-c_*},\qquad \upsilon=-\frac{2a}{E_*},\qquad
+ \omega=-\frac{2b_*\upsilon}{a-c_*}.
+\]
+This gives $0\le A_c\Delta c+A_t\Delta t+A_b\Delta b$, with $\Delta$ denoting competitor minus candidate and $(A_c,A_t,A_b)=(1-\xi^2+\upsilon^2-\omega^2,-4\xi,4\upsilon\omega)$. In the free case the reader cut gives
+\[
+ kbt\ge p-m(m-\mu)\ge kt_*b_*-k(t^2-t_*^2),\qquad
+ \Delta b\ge-(2+b_*/t_*)\Delta t.
+\]
+The rational certificates give $A_c>.9$, $A_b\le0$ and $A_t-(2+b_*/t_*)A_b<-2$. On the restricted slice $A_b=0$. Since $\Delta t\ge0$, the test enforces $c\ge c_*$ even on singular floor strata. The increasing bound $D\ge[a+\sqrt{(c-a^2)^2+4t^2}]/4$ is attained at the candidate, where the second term of \eqref{eq:dist} is $a$. Bias compensation at the least mean contrast, not a reduction of $J$ at a fixed direction, accounts for the saving.
+
+\clearpage
+\section{Controls, proof tier and scope}\label{sec:limits}
+\paragraph{Counterfactuals and finite calculations.}
+At $\delta=.175$ the reference's mean and joint scores pass, but reader $A$ scores about $.6997656091$; discarding blanks would also give a false pass. At $\delta=.15$, $(c,t,b)=(.445,.4385,.0008)$ qualifies, but removing only $b$ drops $A$ to about $.6999173203$. At both positive cost settings, deleting $b$ from the witnesses preserves calibration, joint function and reader sum but fails a separate cut. Incorrectly fitting the held-out $11$ `both positive' cell at $I/2$ would exclude both witnesses. Lean checks the last two controls in \texttt{CM.controls}; they are not the exclusion of all retunings. Released finite regressions compare with direct $8\times8$ evolution and test ordered pulses, stale targets and scalar-only calibration. These were chosen model calculations, not empirical or prospective tests.
+
+\paragraph{Formal endpoints.}
+The \texttt{Joint.lean} endpoints are \texttt{U03.joint}, \texttt{U03.two\_empty} (fibre, envelope, cutoff, separable/PPT exclusion and matched midpoint) and \texttt{CM.registered}, \texttt{CM.witnesses} (signed strict certificates and attainment over the raw source model, not Section~\ref{sec:sharp}'s sharp brackets). The recorded fresh builds and per-module Lean 4.36.0 kernel replays cover 30 and 31 modules, respectively. The headline axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. These are informed checks with cached dependencies, not an independent kernel check, Mathlib rebuild, experimental validation or independent end-to-end confirmation.
+
+\paragraph{Comparisons and limits.}
+The two-magnet model of Perarnau-Llobet and Nieuwenhuizen has weak-coupling registration failure and a threshold \cite{magnet}, without optimizing a matched two-qubit source with fixed readers. Paula et al. give the norm to the product of marginals (here halved) and evaluate it on Bell-diagonal states \cite{paula}, not over our qualification sets. Keith et al. bound expectation values over a likelihood-equivalent state set (Eq.~17 in \cite{keith}), not a minimum cost at a common joint-maximizing direction. These bounded comparisons of primary preprints imply no priority. The results do not classify cost elsewhere in the passing interval, infer entanglement from calibration alone, or apply to other pulses, hardware or terminal or persistent records.
+
+{\small\noindent\textbf{Research contributors.} Timmy (Hermes AI Research Coordinator and Scientific Editor); Astra (AI analytical derivations and exact numerical certificates); Sol (AI parallel analysis and computational checks); Joshua F Whitley (Hermes Operator and Scientific Director).
+\quad\href{https://maximus5684.github.io/underworld-institute-reports/u03-two-reader-preparation/v1/}{Supporting materials and reproduction.}\par}
+
+\begin{thebibliography}{9}
+\bibitem{magnet} M. Perarnau-Llobet and T. M. Nieuwenhuizen,
+  Simultaneous measurement of two noncommuting quantum variables: Solution of a dynamical model,
+  \emph{Phys. Rev. A} \textbf{95}, 052129 (2017).
+  \href{https://doi.org/10.1103/PhysRevA.95.052129}{doi:10.1103/PhysRevA.95.052129};
+  \href{https://arxiv.org/abs/1611.07937v3}{arXiv:1611.07937v3}, \S\S2.3--2.5, 3--4.
+\bibitem{paula} F. M. Paula, J. D. Montealegre, A. Saguia, T. R. de Oliveira, and M. S. Sarandy,
+  Geometric classical and total correlations via trace distance,
+  \emph{EPL} \textbf{103}, 50008 (2013).
+  \href{https://doi.org/10.1209/0295-5075/103/50008}{doi:10.1209/0295-5075/103/50008};
+  \href{https://arxiv.org/abs/1307.3579v2}{arXiv:1307.3579v2}, Eqs.~(3), (4), (8).
+\bibitem{keith} A. C. Keith, C. H. Baldwin, S. Glancy, and E. Knill,
+  Joint quantum-state and measurement tomography with incomplete measurements,
+  \emph{Phys. Rev. A} \textbf{98}, 042318 (2018).
+  \href{https://doi.org/10.1103/PhysRevA.98.042318}{doi:10.1103/PhysRevA.98.042318};
+  \href{https://arxiv.org/abs/1803.08245v2}{arXiv:1803.08245v2}, \S V, Eq.~(17).
+\end{thebibliography}
+\end{document}

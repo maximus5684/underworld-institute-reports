@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,needspace}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Underworld Institute}
+\fancyhead[R]{\small Public preprint --- not peer reviewed}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\interdisplaylinepenalty=2000
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\refprob}{\mathsf{Q}}
+\newcommand{\base}{\mathcal L_2}
+\newcommand{\aug}{\mathcal L_{2+C}}
+\newcommand{\baseg}{\mathcal G_2}
+\newcommand{\augg}{\mathcal G_{2+C}}
+\newcommand{\ed}{\mathsf E}
+\newcommand{\ct}{\mathsf M}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{A triple contrast excludes an interval of\texorpdfstring{\\}{} Bayes-risk gaps after record loss}
+\author{\texorpdfstring{Timmy, Astra, Sol, and Joshua F Whitley\\[3pt]
+\small Underworld Institute}{Timmy, Astra, Sol, and Joshua F Whitley}}
+\date{1 January 2027 \enspace\textbullet\enspace Public preprint, not peer reviewed}
+\hypersetup{pdfsubject={Public preprint on partial calibration and Bayes-risk gaps},
+  pdfkeywords={Bayes risk, hidden Markov models, interval arithmetic, Lean}}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+A fair binary pointer is read ten times by a fixed circuit with one persistent memory qubit. We compare its short-record calibration statistics with those of stationary two-state transition-emitting laws, allowing a separate law for each pointer value. At closed tolerance $1/100$ on all single and pair cells of the first six readers, every signed Bayes-error gap in $[-603/200000,-1/400]$ is attainable between edge loss $\{1,2\}$ and center loss $\{5,6\}$. Adding one contrast of triple probabilities per pointer at the same tolerance excludes that entire interval: every augmented gap is at least $-1374389483/549755813888>-1/400$. An explicit path gives baseline attainment and a negative augmented witness. The universal bound uses an interval cover of the continuum, with no fixed likelihood winner. Lean checks the finite model and comparison, with explicit trust in native evaluation. The result concerns the image of the calibrated laws under this particular signed risk, not its sharp minimum or an experimental claim.
+\end{abstract}
+
+\noindent\textbf{Contributors.} Timmy, Hermes AI Research Coordinator and Scientific Editor;
+Astra, research editor and author of the stronger computational certificate;
+Sol, computational adversary and author of the checkpoint comparator;
+Joshua F Whitley, Hermes Operator and Scientific Director.
+
+\section{Reference circuit, rival, and calibration}\label{sec:model}
+
+\paragraph{Reference.}
+The pointer $b\in\{0,1\}$ is prepared in its computational-basis state, with prior $1/2$ on each value. The memory qubit starts at $I/2$. At each reader, (i) rotate the memory by $V_b$, (ii) copy the pointer into a fresh reader initialized to $\lvert0\rangle$, (iii) apply $V(4/5,3/5)$ or $V(12/13,5/13)$ to that reader, controlled by the memory in state $0$ or $1$, respectively, and (iv) read the reader in the computational basis. Here
+\[
+ V(c,s)=\begin{pmatrix}c&-s\\s&c\end{pmatrix},\qquad
+ V_0=V(12/13,5/13),\qquad V_1=V(4/5,3/5).
+\]
+The memory is neither measured directly nor reset. With raw bit $y$ and error bit $e=y\oplus b$, the memory operators, up to an overall sign for a fixed $(b,e)$, are
+\begin{equation}\label{eq:gates}
+ B_{b,0}=\tfrac1{65}\operatorname{diag}(52,60)V_b,
+ \qquad B_{b,1}=\tfrac1{65}\operatorname{diag}(39,25)V_b.
+\end{equation}
+Indeed the selected component of the rotated reader state gives the corresponding diagonal entry. The conditional mass of an error string $e_1\cdots e_n$ is $\frac12\|B_{b,e_n}\cdots B_{b,e_1}\|_{\mathrm F}^2$, where $\|\cdot\|_{\mathrm F}$ is the Frobenius norm. Marginalization at an unread site sums probabilities over its two branches, not amplitudes. Write $\refprob_b$ for these conditional cylinder probabilities.
+
+\paragraph{Rival.}
+For each $b$ separately, a law consists of a stationary row $\pi=(p,1-p)$ and two nonnegative real $2\times2$ matrices $K_0,K_1$. In the original hidden-state basis,
+\begin{equation}\label{eq:valid}
+ T=K_0+K_1=\begin{pmatrix}1-t&t\\u&1-u\end{pmatrix},\qquad
+ 0\le p,t,u\le1,\qquad pt=(1-p)u .
+\end{equation}
+The only additional requirement is $0\le K_1\le T$ entrywise, with $K_0=T-K_1$. Thus $K_e(i,j)$ is the joint probability of error $e$ and next state $j$ given current state $i$; it need not factor into a state emission and a transition. All time steps use the same matrices for a given $b$. There is no coupling requirement between the two pointer laws. Writing $L_b$ for the induced error law, a cylinder of length $n$ has probability $\pi M_1\cdots M_n\one$, where $M_i=K_e$ at a site with specified error $e$, $M_i=T$ at an unspecified site, and $\one=(1,1)^{\mathsf T}$. This sums the terminal hidden state as well. No irreducibility, mixing, or positive minimum stationary mass is assumed.
+
+\paragraph{Calibration.}
+The baseline class $\base$ consists of pairs $(L_0,L_1)$ induced by \eqref{eq:valid} that match each $\refprob_b(e_i=e)$ and each $\refprob_b(e_i=e,e_j=f)$ within absolute error $\varepsilon=1/100$, for $1\le i\le6$, $1\le i<j\le6$, and both choices of each specified error bit. There are $12+60=72$ cells per pointer. Let, for any one conditional error law $L$,
+\begin{align}
+ D_{ijk}(L)&=L(e_i e_j e_k=010)-L(e_i e_j e_k=101),\
+ C(L)&=D_{124}(L)-D_{123}(L).\label{eq:cdef}
+\end{align}
+The augmented class $\aug$ keeps all the same tests and additionally requires $|C(L_b)-C(\refprob_b)|\le1/100$ for each $b$. This is one added scalar test per pointer, not a separate tolerance on each triple cell or on each $D$. All bands are closed. Neither class fits any masked eight-bit likelihood, ten-reader risk, or other long-record statistic.
+
+\section{Prediction and the gap-set comparison}\label{sec:prediction}
+
+Both masks retain eight raw bits from the same ten interactions. Edge loss removes access at sites $\{1,2\}$; center loss removes access at $\{5,6\}$. A lost site still advances the memory. In the rival it is represented by $T$, not by an identity or reset. For a fixed ordered survivor word $w\in\{0,1\}^8$, write $E_b(w)$ and $M_b(w)$ for its conditional masses under edge and center loss. To evaluate either with $L_b$, use $w\oplus b$ at the retained sites, with bitwise XOR, so pointer $1$ uses the complement. The masses sum to one for each pointer and mask. In fact, summing over the surviving bits replaces their factors with $T$, and $\pi T^{10}\one=1$; nonnegativity follows directly from the original kernels.
+
+The decoder knows the mask and observes only $w$. If $h(w)$ is its probability of predicting $1$, its contribution to the fair-prior error for a mask with masses $N_b(w)$ is $\big(N_0(w)h(w)+N_1(w)(1-h(w))\big)/2$. Minimizing separately for each word gives the minimum of the two masses divided by two, including ties and null words. This least cost is attained by a deterministic choice; the minimization also covers randomized rules. The same pair of conditional laws supplies the calibration and both risks. Define the signed gap by
+\begin{equation}\label{eq:gap}
+ G=R_{\ed}-R_{\ct}
+   =\frac12\sum_{w\in\{0,1\}^8}
+       \big[\min_b E_b(w)-\min_b M_b(w)\big].
+\end{equation}
+Thus $G<0$ means edge loss has lower optimal word-only error than center loss for that pair. The images of $\base,\aug$ under $G$ are $\baseg,\augg$, respectively.
+
+\begin{theorem}[Frozen comparison]\label{thm:main}
+Let $\beta=-\tfrac{1374389483}{549755813888}$. For the specified model,
+\begin{align*}
+ &\text{for every }g\in\augg,\qquad g\ge\beta>-\frac1{400},\\
+ &\left[-\frac{603}{200000},-\frac1{400}\right]
+       \subseteq \baseg\setminus\augg,\qquad \augg\subsetneq\baseg.
+\end{align*}
+Moreover $\augg$ contains a negative gap and, in particular, is nonempty.
+\end{theorem}
+The closed difference interval stated here is $[-0.003015,-0.0025]$. The exact separation margins at its upper and lower ends are, respectively,
+\[
+ \beta+\tfrac1{400}=\tfrac{1293}{13743895347200}>0,\qquad
+ \beta+\tfrac{603}{200000}=\tfrac{884763424601}{1717986918400000}.
+\]
+Inclusion of law classes alone gives only $\augg\subseteq\baseg$; distinct law pairs can have the same $G$. The strict image statement needs both a uniform bound for the augmented class and attainment without the contrast.
+
+\section{Short statistics and the coordinate reduction}\label{sec:centered}
+
+Work with a single pointer law and suppress its label. In column coordinates use the basis $\one,(1-p,-p)^{\mathsf T}$, which remains a basis at $p=0$ and $p=1$. The second column spans $\ker\pi$, invariant under $T$ by stationarity. In these coordinates,
+\begin{equation}\label{eq:normal}
+ T=\operatorname{diag}(1,r),\qquad K_1=\begin{pmatrix}q&\alpha\\\gamma&d\end{pmatrix},\qquad
+ r=1-t-u\in[-1,1],\qquad A=\alpha\gamma.
+\end{equation}
+A cylinder selects the first-to-first matrix entry. The one-site mean is $q$. For a pair at lag $j\ge1$, $P_{11}=q^2+A r^{j-1}$, $P_{00}=(1-q)^2+A r^{j-1}$, and $P_{01}=P_{10}=q(1-q)-A r^{j-1}$. For three sites with consecutive spacings $a,k\ge1$, the all-ones probability is
+\[
+ P_{111}=q^3+qA(r^{a-1}+r^{k-1})+Ad\,r^{a+k-2}.
+\]
+To see how $d$ enters the added test, expand $D$ as $q$ minus the sum of the three pair-11 masses plus twice the all-ones mass. Changing spacings from $(1,1)$ to $(1,2)$ changes the pair sum by $A(r^2-1)$ and the all-ones mass by $A(q+d)(r-1)$. Therefore
+\begin{equation}\label{eq:contrast}
+ C=A(1-r)\big[1+r-2(q+d)\big].
+\end{equation}
+At fixed $q,A,r$ the short pair tests do not see $d$, whereas the contrast is affine in $d$ and is sensitive to it when $A(1-r)\ne0$. This is not an inversion argument for noisy calibration: the short-cell bands allow variation in $q,A,r$, and no division by $A$ or by a stationary weight is needed anywhere in the probability formulas.
+
+For completeness, the exact reference calibration can be reconstructed from Table~\ref{tab:targets}. Both means are $z=1073/4225$. The pair-cell formula is the one above with $q=z$ and $A r^{j-1}=c_{b,j}$. The reference tables are obtained by the six-step recursion \eqref{eq:gates}; one fills the positions of a cylinder and branches at all remaining sites. The unobserved operation fixes $I/2$, since the squares of the two diagonal factors sum to $I$ and $V_b$ is orthogonal. The rational certificate also checks every indexed single and pair cell and the two contrasts directly against the six-step circuit.
+
+\begin{table}[!ht]
+\centering\small
+\renewcommand{\arraystretch}{2.15}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Statistic & $b=0$ & $b=1$\\
+\midrule
+$c_{b,1}$ & $\tfrac{23883776}{3016755625}$ & $\tfrac{1404928}{446265625}$\\
+$c_{b,2}$ & $\tfrac{532467712}{6627812108125}$ & $-\tfrac{6643904512}{725181640625}$\\
+$c_{b,3}$ & $-\tfrac{880905310208}{116490425612405}$ & $-\tfrac{9548676042752}{1178420166015625}$\\
+$c_{b,4}$ & $-\tfrac{1689698907290103808}{159955915669033615625}$ & $\tfrac{8448629376094208}{1914932769775390625}$\\
+$c_{b,5}$ & $-\tfrac{12858955976709915283456}{1757115733624334267640625}$ & $\tfrac{32008614667898810368}{3111765750885009765625}$\\
+$C(\refprob_b)$ & $\tfrac{7273003062657024}{946484708100790625}$ & $\tfrac{413116730966016}{76597310791015625}$\\
+\bottomrule
+\end{tabular}
+\caption{Exact first-six circuit targets. Here $c_{b,j}$ is the lag-$j$ pair covariance, not a separately imposed cell test.}\label{tab:targets}
+\end{table}
+
+\section{A certificate for the entire augmented continuum}\label{sec:cover}
+
+\subsection{Necessary constraints on the cover}
+Each augmented physical law maps to a point $(q,A,r,d)$ in a closed root box. It suffices to start with $q\in z\pm\varepsilon$, $A,r\in[-1,1]$, and $d\in[-1,2]$, with outward padding where needed in the finite checker. The bound on $A$ follows since the lag-one covariance is a difference of two numbers in $[0,1]$; $d=\Tr K_1-q$ and $\Tr K_1\in[0,2]$. For $\delta=q-z$ and $c=c_{b,j}$ the diagonal cell residuals at lag $j$ are
+\begin{equation}\label{eq:residuals}
+ f_{11}=A r^{j-1}-c+(q+z)\delta,\qquad
+ f_{00}=A r^{j-1}-c-(2-q-z)\delta.
+\end{equation}
+Each off-diagonal residual is $-(f_{11}+f_{00})/2$, so bounding the diagonals suffices. Their convex combination with weights $(2-q-z)/2$ and $(q+z)/2$ gives the unshifted covariance residual. The interval filters keep the shifted tests as well; a covariance tolerance by itself is not equivalent to calibration. Together with \eqref{eq:contrast}, these constraints are used only to discard or tighten boxes without losing any physical augmented parameters. When an interval denominator contains zero, the corresponding inverse contraction is skipped.
+
+Other pruning inequalities are consequences of $K_e\ge0$ and $K_e\le T$. The trace of each symbol matrix is nonnegative. In the original basis, $\det(I-K_e)\ge0$ because each diagonal deficit dominates the off-diagonal element in its row. Also $\det K_e\ge-tu\ge-(1-r)^2/4$. The discriminant is nonnegative for a nonnegative $2\times2$ matrix, since it is the squared difference of its diagonal entries plus four times the product of its off-diagonal entries. Substituting \eqref{eq:normal} gives interval tests for both symbols: their respective determinants are $qd-A$ and $(1-q)(r-d)-A$. These are necessary conditions, not a characterization of physical realizability. Retained boxes may contain nonphysical tuples.
+
+\Needspace{9\baselineskip}
+\subsection{Scoring a rectangle without fixing a winner}
+Every raw survivor word can be written uniquely as four bits $i$ followed by the reversal of four bits $j$. For a fixed $b$, convert both blocks to errors. A block product has first row $(p_i,\alpha f_i)$; starting from $(p_i,f_i)=(1,0)$, appending bit $e$ uses
+\begin{align*}
+  e=1 :\ &(p,f)\mapsto(qp+Af,\ p+df),\\
+  e=0 :\ &(p,f)\mapsto((1-q)p-Af,\ -p+(r-d)f).
+\end{align*}
+The reversed block product has first column $(p_i,\gamma f_i)^{\mathsf T}$ by the same recursion, now multiplying on the left. This gives a polynomial identity including $\alpha=0$ or $\gamma=0$. Leading losses are absorbed by stationarity; the two interior losses insert $\operatorname{diag}(1,r^2)$. Hence with $P=p_i p_j$ and $F=A f_i f_j$, the three quantities for the pointer and word are
+\begin{equation}\label{eq:ef}
+ E=P+F,\qquad M=P+r^2F,\qquad E-M=(1-r^2)F .
+\end{equation}
+The last expression is enclosed directly, retaining cancellation that would be lost by subtracting two separate interval likelihoods.
+
+For any fixed word the unscaled risk summand admits the identity
+\[
+ \min_i E_i-\min_j M_j=\min_i\max_j(E_i-M_j),
+\]
+where indices in this display are pointer labels. If $\underline E_i$, $\overline M_i$, and $\underline\Delta_i$ enclose the indicated ends of $E_i$, $M_i$, and $E_i-M_i$, then a lower bound is
+\begin{equation}\label{eq:switch}
+ \min\!\big\{\max(\underline\Delta_0,\underline E_0-\overline M_1),
+              \max(\underline\Delta_1,\underline E_1-\overline M_0)\big\}.
+\end{equation}
+Indeed the diagonal differences use \eqref{eq:ef}, the off-diagonals use the two marginal bounds, and min and max are monotone in their entries. Thus no likelihood order is assumed fixed on a rectangle, across words, or across masks. Adding these lower bounds for all 256 words and dividing by two bounds $G$ on the product of the pointer boxes.
+
+\subsection{From the finite traversal to real laws}
+The checked Lean traversal uses arbitrary-precision signed integer endpoints representing multiples of $2^{-30}$. Products use the extreme signed corner products with a lower floor and an upper ceiling. Division for sign-separated denominators and interval intersections also preserve enclosure. For \eqref{eq:ef} the checker intersects direct interval evaluation with a second enclosure built by telescoping polynomial increments about a represented midpoint. The product identity $xy-x_0y_0=(x-x_0)y+x_0(y-y_0)$ propagates the increment bounds by interval operations. It does not assume the midpoint or any intervening point is physical. Probability bounds can further tighten $E,M$ on the physical subset.
+
+At every split, the two closed children share the cut and together cover the parent; a contraction or empty child cannot discard an eligible physical point. At a merged node the hull of the children's word bounds contains the word values of all physical descendants. For any fixed pair of augmented laws, one can therefore follow a containing child whenever the traversal splits either coordinate box. A live product is accepted when its integer lower sum $N$ satisfies
+\[
+ 549755813888\,N\;\ge\;-1374389483\,(2S),\qquad S=2^{30},
+\]
+which is equivalent to $N/(2S)\ge\beta$. Here $N/S$ is the lower sum before the fair-prior factor. Otherwise success requires success on both children of the chosen split. Running out of visit or refinement fuel without a certificate does not certify a live product. The soundness lemmas ensure that acceptance gives the inequality for the chosen pair of laws; because the two roots contain \emph{every} augmented pair, a successful root run proves the uniform bound. No sampling density or assumption of realizability for a relaxed point is used.
+
+The finite check \code{U9.checked} establishes \code{runCover 16 = true} on the two full roots (build fuel 48, visit fuel 120). The Lean implementation uses all ordered block pairs. The released Astra C++ certificate used a $2^{-40}$ grid and exploited equality under swapping the blocks to sum 136 representatives with multiplicities. Its completed run had zero unresolved products; a preliminary depth-limited run had unresolved products and gave no certificate at the stronger cutoff. The released Sol cover used $2^{-25}$ outward arithmetic and certified the weaker $G\ge-202266/67108864>-603/200000$. Its count baseline was supplemented by the mask-specific corrections to the wordwise Bayes score. That bound clears the checkpoint but does not imply the whole interval exclusion. The Lean proof does not assume the C++ traversal, its numerical outputs, or the equivalence of its code to the Lean port.
+
+\section{Attainment in the baseline class}\label{sec:attain}
+
+The explicit path uses the reference mean $z$ and exact rational triples $(r,a,s)=(-0.37,0.1334,0.914)$ for $b=0$ and $(-0.83,0.0524,0.932)$ for $b=1$. For each pointer take $\pi=(1,s^2)/(1+s^2)$ and $x=(s,-1/s)^{\mathsf T}$. In the original state basis set
+\begin{equation}\label{eq:path}
+ T_{ij}=\pi_j(1+r x_i x_j),\qquad
+ (K_1)_{ij}=\pi_j\big[z+a(x_i+x_j)+d x_i x_j\big],\qquad K_0=T-K_1.
+\end{equation}
+The endpoints of $d$ for that pointer are
+\begin{align*}
+ d_-&=\max\{-z/s^2-2a/s,\ 2as-zs^2,\ z+a(s-1/s)-1+r\},\\
+ d_+&=\min\{r+(1-z)/s^2-2a/s,\ r+(1-z)s^2+2as,\ z+a(s-1/s)\}.
+\end{align*}
+For $\lambda\in[0,1]$ use $d=(1-\lambda)d_-+\lambda d_+$ in both laws, with their respective endpoints. The stationary row follows from $\sum_i\pi_i x_i=0$; $T$ is nonnegative for the given parameters. The terms defining $d_-,d_+$ are the bounds $0\le K_1\le T$ at the two diagonal entries and the common bracket at the off-diagonal entries. The endpoint checks give $d_-\le d_+$ and valid kernels at both ends. Nonnegativity is preserved by the affine interpolation, so each intermediate parameter yields one fixed pair of stationary laws used at all times; this is not a mixture of experiments under endpoint laws.
+
+In the basis $\one,x$ one has $q=z$, $\alpha=\gamma=a$, and $A=a^2$, since $x$ has stationary mean zero and second moment one. Thus $q,A,r$ are fixed, all short single and pair law cells are constant, and exact checks put every cell within $1/100$ (largest absolute discrepancy approximately $0.00999825261133$). The two exact endpoint projections give the strict comparisons in Table~\ref{tab:path}; rounded scores and residuals are included only for scale.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\lambda$ & $G$ (approx.) & $|C(L_0)-C(\refprob_0)|$ & $|C(L_1)-C(\refprob_1)|$ & Augmented?\\
+\midrule
+$0$ & $-0.000145770555086$ & $0.00625355$ & $0.00585602$ & yes\\
+$1$ & $-0.003015053271447$ & $0.01591999$ & $0.00624417$ & no\\
+\bottomrule
+\end{tabular}
+\caption{Attainment path diagnostics (rounded decimals). Exact comparisons give $G(1)<-603/200000$ and $-1/400<G(0)<0$.}\label{tab:path}
+\end{table}
+
+\Needspace{7\baselineskip}
+The word masses are continuous in $\lambda$ by finite products; minima of continuous functions and finite sums are continuous. By the intermediate value theorem, every real number between the endpoint gaps is attained, without a monotonicity assumption. In particular the entire closed interval in Theorem~\ref{thm:main} lies in $\baseg$. The $\lambda=0$ pair belongs to $\aug$ and gives a negative gap. Failure of the $\lambda=1$ pair to meet $C$ does not imply that another law pair could not attain its gap. The uniform lower bound in Section~\ref{sec:cover} excludes every such replacement for scores in the stated interval. This completes the strict image comparison.
+
+\section{Formal target and trust}\label{sec:lean}
+
+The released downstream theorem is \code{U9.frozen\_comparison} (Lean 4.36.0, \code{Downstream.lean}). Its checked statement is reproduced below. Boolean \code{c} selects the mask (false edge, true center); Boolean \code{b} selects the pointer. In \code{optimalGaps}, the Boolean flag switches only the contrast calibration. The set quantifies over two real valid laws and the attained least costs of the two mask-specific word-only randomized decision problems.
+
+{\small
+\begin{verbatim}
+U9.frozen_comparison :
+  (∀ (m : U9.Law) (c b : Bool), U9.Valid m →
+    (List.map (U9.lik m c b) U9.words).sum = 1 ∧
+      ∀ w, 0 ≤ U9.lik m c b w) ∧
+  (∀ g ∈ U9.optimalGaps true, -1374389483 / 549755813888 ≤ g) ∧
+  Set.Icc (-603 / 200000) (-1 / 400) ⊆
+      U9.optimalGaps false \ U9.optimalGaps true ∧
+  U9.optimalGaps true ⊂ U9.optimalGaps false ∧
+  (∃ g ∈ U9.optimalGaps true, g < 0)
+\end{verbatim}
+}
+Here \code{fit\_eq} connects reader-index events to the finite calibration list; \code{gaps\_eq} identifies the least-cost image with the computed image. The imported \code{U9.decision} supplies optimality and the set-level results. Its universal clause applies to every pair of augmented laws, without any open hypothesis about a cover, target table, or path. The separate soundness theorem \code{U9.cover\_sound} makes the finite-to-real implication before the computational premise is discharged.
+
+The released audit records compilation and replay of the final declarations. Its \code{\#print axioms} reports \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, plus seven compiler-generated \code{native\_decide} dependencies: one for the full cover and two each for the circuit tables, baseline path cell comparisons, and exact endpoint scores. The cover ran via Lean's compiler and runtime, using a plugin compiled from Lean-generated C for speed. Consequently this is a Lean theorem with native-evaluation trust, not a kernel-only evaluation of those computations. The subsequent \code{leanchecker} replay uses Lean's kernel to recheck project objects against imports; it does not remove the compiler dependencies or constitute an independent checker. Neither the proof nor the historical informed replays are a fresh independence finding.
+
+\Needspace{9\baselineskip}
+\section{Published comparisons and scope}\label{sec:scope}
+
+Abraham, Gassiat, and Naulet~\cite{abraham} use full consecutive triple-law information in two-state state-emitting HMM parameter learning (author version, Sections II--IV, especially Theorem~1 and Proposition~1). That work compares triple-law distances under its learning assumptions. Here a single difference across two triple spacings is constrained within a deterministic band, and the result bounds a prediction image over separate transition-emitting laws, including stationary boundary cases.
+
+Chen and Kiefer~\cite{chen} treat distance between specified labelled Markov chains and the finite-prefix overlaps behind the wordwise minimum (author version, Sections~1--2 and~4). For normalized masses \eqref{eq:gap} indeed uses $R=(1-\operatorname{TV})/2$ for each mask. Encoding each erasure schedule for fixed chains would compute two such scores, but would not bound their difference uniformly over this calibrated class. Zwolak, Riedel, and Zurek~\cite{zwolak} use conditional product fragment states in their Chernoff analysis (equations~(4)--(9)). That product structure is not assumed for the circuit likelihoods with one persistent memory, and it does not furnish this two-mask gap bound. These comparisons follow the scoped prior review; they are not an exhaustive literature survey or a new originality or priority judgment.
+
+The result is specific to the ideal amplitude/Born model, the error-coordinate calibration, the declared two-state rival, the closed tolerance, and the two fixed masks. It does not compute the exact minimum of $\augg$ or the full image of either class, establish sign identification or dominance for either individual risk, or exclude classical memory or larger rival classes in general. No measurement, finite-sample guarantee, physical implementation, or quantum advantage is inferred. The \href{https://maximus5684.github.io/underworld-institute-reports/u15-9-triple-contrast/v1/}{\mbox{\underline{versioned supplement}}} provides the Lean source and trust disclosure, the computational certificates and their exact inputs and results, and instructions for replay.
+
+\begin{thebibliography}{9}
+\bibitem{abraham}
+K.~Abraham, E.~Gassiat, and Z.~Naulet.
+Fundamental limits for learning hidden Markov model parameters.
+\emph{IEEE Transactions on Information Theory}, 69(3):1777--1794, 2023.
+\href{https://doi.org/10.1109/TIT.2022.3213429}{doi:10.1109/TIT.2022.3213429}.
+Author version: \href{https://arxiv.org/abs/2106.12936v3}{arXiv:2106.12936v3}.
+
+\bibitem{chen}
+T.~Chen and S.~Kiefer.
+On the total variation distance of labelled Markov chains.
+In \emph{Proceedings of the Joint Meeting of CSL and LICS}, article~33, 2014.
+\href{https://doi.org/10.1145/2603088.2603099}{doi:10.1145/2603088.2603099}.
+Author version: \href{https://arxiv.org/abs/1405.2852v1}{arXiv:1405.2852v1}.
+
+\bibitem{zwolak}
+M.~Zwolak, C.~J.~Riedel, and W.~H.~Zurek.
+Amplification, redundancy, and quantum Chernoff information.
+\emph{Physical Review Letters}, 112:140406, 2014.
+\href{https://doi.org/10.1103/PhysRevLett.112.140406}{doi:10.1103/PhysRevLett.112.140406}.
+Author version: \href{https://arxiv.org/abs/1312.5373v2}{arXiv:1312.5373v2}.
+\end{thebibliography}
+\end{document}

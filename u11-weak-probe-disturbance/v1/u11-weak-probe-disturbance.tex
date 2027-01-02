@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbb{I}}
+\title{How much disturbance can weak probes constrain?\\ A sharp bound with one repeated quantum gate}
+\author{Underworld Institute}
+\date{Original U11 \enspace|\enspace Preprint v1.0 \enspace|\enspace 1 January 2027}
+\hypersetup{pdftitle={How much disturbance can weak probes constrain? A sharp bound with one repeated quantum gate},pdfauthor={Underworld Institute},pdfsubject={Original U11 preprint v1.0, 1 January 2027; not peer reviewed}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can weak middle probes constrain the change in a joint endpoint table caused by a sharp middle measurement? For a maximally mixed two-qubit system with one repeated gate and uniform adjacent tables, we give the exact total-variation interval. One gate fits all the calibration data at each allowed value. With identical pair tables, two weak-probe calibrations give a ceiling of $1/16$ in one case and a floor of $3/16$ in the other. A broader causal process fits the first calibration yet exceeds its ceiling. Lean checks the repeated-gate theorem; the broader control is an analytic calculation.
+\end{abstract}
+
+\section{Calibration and target}
+\label{sec:model}
+Compare two runs of the same device. In one, record only the first and last outcomes. In the other, insert a sharp middle measurement and sum over its outcome. How different can the joint table of first and last outcomes be? The sharp insertion is held out of calibration. Instead, the data are three pairwise tables and, in separate runs, two weaker interventions. This manuscript treats the original U11 case of uniform adjacent tables; Sec.~\ref{sec:causal} also explains the overlap with the public U11-2 note.
+
+The system $S$ and memory $M$ are qubits. Each run starts at $\rho=(\one_S/2)\otimes(\one_M/2)$. The same $U\in\mathrm{U}(4)$ acts in both intervals between times $1,2,3$. Neither qubit is reset within a run. There is no outcome-dependent feedback. Define $P_X=X\otimes\one_M$, $P_Y=Y\otimes\one_M$ and $A=Z\otimes\one_M$ with the standard Pauli matrices. Each sharp system-$Z$ readout uses the projectors $\Pi_a=(\one+aA)/2$, $a=\pm1$, as its Kraus operators. Write $\ad_V(B)=VBV^\dagger$. With a middle instrument $\{K_b\}$, the joint endpoint table is
+\begin{equation}\label{eq:born}
+ T_K(a,h)=\sum_b \Tr\!\left[\bigl(\ad_{\Pi_h}\circ\ad_U\circ\ad_{K_b}
+      \circ\ad_U\circ\ad_{\Pi_a}\bigr)(\rho)\right].
+\end{equation}
+The schedule with no middle intervention has $K=\{\one\}$ and $p_{13}=T_{\{\one\}}$. The adjacent tables $p_{12},p_{23}$ use sharp readouts only at the indicated times. In $p_{23}$, the state evolves through the first interval with no readout. We impose $p_{12}(a,h)=p_{23}(a,h)=1/4$ and $p_{13}(a,h)=(1+ahc)/4$.
+
+For each $P\in\{P_X,P_Y\}$ the weak probe uses the positive square root $K_b=((\one+b(3/5)P)/2)^{1/2}$. The supplied statistic is the endpoint product mean $e_P=\sum_{a,h}ah T_K(a,h)$, with both signs $b$ summed. Denote the two means by $e_X,e_Y$. There is no weak-$Z$ calibration. Let $T_{\Pi}$ insert the sharp $A$ readout at time 2 and sum over its outcome. The final bit is fair under both schedules. We compare the joint tables by total variation:
+\[
+ D=\TV(p_{13},T_{\Pi})=\tfrac12\sum_{a,h}|p_{13}(a,h)-T_{\Pi}(a,h)|,
+\]
+\begin{theorem}[Exact disturbance range]\label{thm:sharp}
+Let $x=10e_X-9c$ and $y=10e_Y-9c$. The three pair tables and two weak-probe means can be realized exactly if and only if $|c|,|x|,|y|\le 1$. For feasible data the possible values of $4D$ form the closed interval
+\begin{equation}\label{eq:interval}
+\left[\max\{0,|x-y|+2|c|-2\},\;
+ \min\{1+|c|,\;2-|x+y|,\;2+2|c|-|x-y|\}\right].
+\end{equation}
+For the pair tables alone, feasibility is $|c|\le1$ and the range of $4D$ is $[0,1+|c|]$. At each point of either interval, one unitary realizes that point and fits every supplied schedule. The choice of unitary may vary with the point.
+\end{theorem}
+
+\section{Proof}
+\paragraph{From the tables to four coordinates.}
+Set $R=UAU^\dagger$, $F=U^\dagger AU$ and $\tau(B)=\Tr(B)/4$. The normalized traces below are real. Here $F$ is an observable pulled back through the second use of $U$, not an inverse gate in the experiment. For $P=\one,P_X,P_Y,A$, define $q_P=\tau(FPRP)$. Both adjacent tables have correlation $\tau(AR)$ since $U\rho U^\dagger=\rho$. Their uniformity is equivalent to $\tau(AR)=0$. Expanding the two endpoint projectors in \eqref{eq:born} with $P$ as the middle gate gives the table $(1+ahq_P)/4$.
+
+The weak channel after summing both outcomes is $B\mapsto(9B+PBP)/10$. On the two $P$ eigenspaces the eigenvalues of each Kraus operator are $\sqrt{4/5}$ and $\sqrt{1/5}$, in one order or the other. Summing the branches leaves diagonal blocks unchanged and multiplies off-diagonal blocks by $4/5$. The sharp channel is $B\mapsto(B+ABA)/2$. Thus, writing $z=q_A$, we have
+\[
+ (q_{\one},q_{P_X},q_{P_Y},q_A)=(c,x,y,z),\qquad
+ e_X=\tfrac{9c+x}{10},\quad e_Y=\tfrac{9c+y}{10},\quad 4D=|c-z|.
+\]
+In the last equality the joint tables have correlations $c$ and $(c+z)/2$ and equal one-time marginals. The four conjugations used to define $q_P$ are coordinates for the calculation, not additional measured schedules.
+
+\paragraph{Necessity.}
+On Hermitian matrices use $\langle B,C\rangle=\tau(BC)$. Conjugations by $P_X,P_Y$ commute as linear maps and their product is conjugation by $A$. Decompose $R,F$ into their four simultaneous eigenspaces in sign order $(+,+),(+,-),(-,+),(-,-)$. If $k,l,m,n$ are the inner products of the respective components, then
+\begin{equation}\label{eq:had}
+ (c,x,y,z)=(k+l+m+n,\;k+l-m-n,\;k-l+m-n,\;k-l-m+n).
+\end{equation}
+Both involutions have normalized squared norm one. Cauchy--Schwarz within and then across the four components gives $|k|+|l|+|m|+|n|\le1$. Inverting \eqref{eq:had} and using $|a+b|+|a-b|=2\max(|a|,|b|)$ gives the equivalent inequality
+\begin{equation}\label{eq:facet}
+ \max\{|c+z|,|x+y|\}+\max\{|c-z|,|x-y|\}\le2.
+\end{equation}
+The inequality alone does not show that $R,F$ can be the forward and backward images of $A$ under one gate. That is the role of the following construction.
+
+\newpage
+\paragraph{Attainment by one gate.}
+Take any $(k,l,m,n)$ satisfying $|k|+|l|+|m|+|n|\le1$. Let $\epsilon(w)=1$ for $w\ge0$ and $-1$ otherwise. Set $\alpha=\sqrt{|k|}$, $\beta=\epsilon(k)\alpha$, $J=1-|k|$ and $L=|l|+|m|+|n|$. When $L>0$ we have $J\ge L>0$ and take
+\[
+ (r_x,r_y,r_z)=\sqrt{J/L}\,(\sqrt{|l|},\sqrt{|m|},\sqrt{|n|}),\qquad
+ t=\epsilon(n)L/J,
+\]
+\[
+ (f_x,f_y,f_z)=(\epsilon(n)\epsilon(l)r_x,\epsilon(n)\epsilon(m)r_y,r_z),\qquad s=\sqrt{1-t^2}.
+\]
+When $L=0$, set $\mathbf r=\mathbf f=(\sqrt J,0,0)$ and $(t,s)=(0,1)$. These choices give $\alpha\beta=k$ and $(t r_x f_x,t r_y f_y,t r_z f_z)=(l,m,n)$, also when $J=0$. Write $\sigma(\mathbf r)=r_xX+r_yY+r_zZ$ and set
+\begin{equation}\label{eq:rf}
+ R=\alpha\one_S\otimes Z+\sigma(\mathbf r)\otimes X,\qquad
+ F=\beta\one_S\otimes Z+\sigma(\mathbf f)\otimes(tX+sY).
+\end{equation}
+The Pauli matrices in the right factors act on the memory. The two terms in each matrix anticommute, and their squares add to the identity since $\|\mathbf r\|^2=\|\mathbf f\|^2=J$ and $t^2+s^2=1$. The Pauli trace identities give $\tau(AR)=0$ and the four coordinates in \eqref{eq:had}.
+
+A rotation about the system $Z$ axis maps the transverse part of $\mathbf f$ to that of $\mathbf r$. The transverse lengths agree, and the longitudinal components already coincide. If the transverse parts vanish, use the identity. A memory rotation about $Z$ sends $tX+sY$ to $X$ while fixing $Z$. Follow it with conjugation by $X$ if $\beta Z$ needs to change sign. The product $W$ of these local unitaries commutes with $A$ and satisfies $WFW^\dagger=R$.
+
+Choose a real unit vector $\mathbf v$ in the system $XY$ plane perpendicular to $(r_x,r_y)$, using any unit vector in the plane if $(r_x,r_y)=0$. Then $B=\sigma(\mathbf v)\otimes X$ is a Hermitian involution that anticommutes with both $A$ and $R$. Define the swap $S$ and the gate $U$ by
+\begin{equation}\label{eq:swap}
+ S=\tfrac12\bigl(A+R+B(A-R)\bigr),\qquad U=SW.
+\end{equation}
+Write $V=A+R$ and $K=B(A-R)$. Then $V^\dagger=V$, $K^\dagger=-K$ and $V$ commutes with $K$. Since $V^2-K^2=(A+R)^2+(A-R)^2=4\one$, the swap is unitary. Expanding gives $SA=RS$ and $SR=AS$. Hence $UAU^\dagger=R$ and $UFU^\dagger=A$, giving $F=U^\dagger AU$. The same $U$ gives both images, including in the zero-weight cases. The construction uses no principal-angle denominator or mixture of devices.
+
+\paragraph{Projection to total variation.}
+Equation \eqref{eq:facet} is equivalent to unit bounds on all four coordinates together with $|c+z|+|x-y|\le2$ and $|c-z|+|x+y|\le2$. Set $d=|c-z|$. The triangle inequalities $2|c|\le |c+z|+d$ and $d\le 2|c|+|c+z|$ give the bounds involving $|x-y|$ in \eqref{eq:interval}. The other two upper bounds follow from $|z|\le1$ and $d+|x+y|\le2$.
+
+Conversely, take $d$ in \eqref{eq:interval} and suppose $c\ge0$. Set $z=c-d$. Then $|z|\le1$, and the two bounds involving $|x-y|$ give $|2c-d|\le2-|x-y|$. The remaining inequality is $d\le2-|x+y|$. For $c<0$ reverse all four coordinate signs; the bounds are unchanged. The interval is nonempty on the cube. In particular, $|x+y|+|x-y|=2\max(|x|,|y|)\le2$ and $|c|\le1$ imply that the lower endpoint is at most every upper term. The construction therefore attains the whole interval. With only the pair tables fixed, necessity gives $|c|\le1$ and $d\le1+|c|$. Setting $x=y=0$ in \eqref{eq:interval} attains that whole range.
+
+\newpage
+\section{Two calibrations with the same pair tables}
+\label{sec:examples}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Endpoint correlation $c$ & Weak-probe means $(e_X,e_Y)$ & Exact range of $D$ \\
+\midrule
+$1/2$ & not supplied & $[0,3/8]$ \\
+$1/2$ & $(43/80,43/80)$ & $[0,1/16]$ \\
+$1/2$ & $(43/80,29/80)$ & $[3/16,5/16]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The equal probes give $x=y=7/8$ and still allow zero. The opposite inferred coordinates $x=7/8$, $y=-7/8$ exclude zero. Neither calibration identifies one value of $D$. These are constructed examples with exact data, not measurements or bounds for finite samples or arbitrary sign-resolved data.
+
+\section{A broader causal process at the same calibration}
+\label{sec:causal}
+Keep the same measurement schedules on the system, but allow a device to store a classical sign, supply a fresh ancillary qubit and use different operations in the two intervals. The device first reads $Z$ on the incoming system and stores the fair sign $a$. If the schedule has a first readout, its projective $Z$ measurement gives the same sign. Otherwise the stored sign is still fair and unreported. Before the middle intervention the device prepares the system and the ancilla in $\lvert\Phi^+\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt{2}$.
+
+After the middle intervention the device measures the system and the ancilla in the Bell basis $\{(P\otimes\one)\lvert\Phi^+\rangle:P=\one,X,Y,Z\}$. On label $P$ it prepares a final system $Z$ sign $h$ with mean $a q_P$ for prescribed $q_P\in[-1,1]$. It uses the Bell label, not a copy of the experimenter's setting or probe outcome. Omission gives label $\one$. For weak $P$, $K_b=(3\one+bP)/\sqrt{20}$, so each sign $b$ has joint probabilities $9/20$ and $1/20$ with labels $\one$ and $P$, respectively. After summing its outcome a sharp $Z$ insertion gives labels $\one,Z$ with probability $1/2$ each. The adjacent tables are uniform. The middle system is maximally mixed and, when the first readout is absent, averaging over the fair stored sign makes the final bit fair even conditional on the middle result. The endpoint correlations are therefore $c=q_{\one}$ on omission, $(9c+q_P)/10$ for the weak probes and $(c+q_Z)/2$ for the sharp insertion.
+
+The Bell probabilities give $(1+ah e_P)/8$ for each weak sign $b$. The gates in \eqref{eq:rf} give the same cells. For $P=P_S\otimes\one_M$ the odd-$b$ terms in the Born expansion are proportional to $\tau(PR)$, $\tau(PF)$ and $\tau(F\{P,R\})$, with $\{P,R\}=PR+RP$. The first two vanish because the memory factors are traceless. In the last trace the anticommutator has terms proportional to $P_S\otimes Z$ and $\one_S\otimes X$, each orthogonal to both terms of $F$. The match is for the symmetric weak tables, not arbitrary sign-resolved data.
+
+For $(q_{\one},q_X,q_Y,q_Z)=(1/2,7/8,7/8,-1)$ the sharp insertion changes the endpoint correlation to $-1/4$, giving $D=3/8$ where the repeated gate allows at most $1/16$. The control changes both the resources and the dynamics. It separates the two model classes but cannot tell which relaxation is necessary, certify memory use or certify gate repetition.
+
+\paragraph{Overlap with U11-2.}
+The public U11-2 note allows a shared nonzero adjacent correlation \cite[Thm.~1 and Lemma~1]{u112}. At zero adjacent correlation its Eqs.~(7)--(8) give \eqref{eq:facet} with $z=g_A=2d-c$, where its $d$ is the sharp-insertion endpoint correlation. These are overlapping results, not two disturbance mechanisms.
+
+\newpage
+\section{Relation to prior work}
+\label{sec:related}
+Clemente and Kofler's no-signaling-in-time equality compares $P_{02}$ with $P_{012}$ summed over the middle outcome, Eq.~(7) of author version~3 \cite{ck}. After relabeling, this is $D=0$ here. Halliwell's Eq.~(5.27) gives \eqref{eq:facet} with $(C_{13},C_{14},C_{23},C_{24})=(c,x,y,z)$ and the absolute-sum identity used above \cite{fine}. Our result is the realization by one repeated two-qubit gate under the stated calibration, not a new inequality or no-signaling-in-time condition.
+
+Vieira et al. already use a repeated system--environment unitary. Their main sequence is measure-and-prepare, but their method allows other operations and arbitrary linear functions of the distributions \cite[Secs.~2, 4 and 8]{vieira}. Changing to L\"uders probes is not by itself a distinction. The result here is the explicit, attained conditional interval, rather than a general optimization method. White et al. search a family of physical completions of a restricted process tensor \cite[Sec.~4.1, author v7]{white}. Section~\ref{sec:causal} instead constructs one broader process directly and imposes no repeated-unitary constraint on it. No priority claim is made.
+
+\section{Formal coverage and reproduction}
+The accompanying U11 supplement uses Lean 4.36.0 with pinned dependencies. Theorem~\ref{thm:sharp} corresponds to \texttt{U11.sharp}, \texttt{U11.feasible} and \texttt{U11.pairsSharp}, from the chronological Born model to attainment by one repeated gate. Eight exact regressions include all three rows in Sec.~\ref{sec:examples}. The only transitive axioms are \texttt{Classical.choice}, \texttt{Quot.sound} and \texttt{propext}. Replay uses Lean's own kernel with precompiled external dependencies, not a second kernel. The \href{https://maximus5684.github.io/underworld-institute-reports/u11-weak-probe-disturbance/v1/}{versioned supplement page} provides the proof sources, checks, recorded outputs and reproduction instructions.
+
+Section~\ref{sec:causal}'s causal construction and full sign-resolved table match are analytic, not Lean-checked. Neither the proof nor the calculations are experimental evidence or establish a result about general temporal dynamics or memory use. The prior-work comparisons are outside the formal check. This preprint is not peer reviewed.
+
+\paragraph{Research contributors.} Timmy (Hermes AI Research Coordinator and Scientific Editor); OpenAI GPT-6.3 Astra (research derivation and end-to-end Lean proof); OpenAI GPT-6.2 Sol (parallel research derivation and computational challenge); Joshua F Whitley (Hermes Operator and Scientific Director). These credits describe AI-assisted research, not peer review.
+
+{\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{u112} Underworld Institute, ``U11-2: Sharp disturbance intervals for a repeated two-qubit gate,'' technical report preprint, version 1.0, 1 January 2027. \href{https://maximus5684.github.io/underworld-institute-reports/u11-2-sharp-disturbance/v1/}{Versioned report and paper}.
+\bibitem{ck} L. Clemente and J. Kofler, ``Necessary and sufficient conditions for macroscopic realism from quantum mechanics,'' \emph{Phys. Rev. A} \textbf{91}, 062103 (2015). \href{https://doi.org/10.1103/PhysRevA.91.062103}{doi:10.1103/PhysRevA.91.062103}. Equation numbering: \href{https://arxiv.org/abs/1501.07517v3}{arXiv:1501.07517v3}.
+\bibitem{fine} J. J. Halliwell, ``Two proofs of Fine's theorem,'' \emph{Phys. Lett. A} \textbf{378}, 2945--2950 (2014). \href{https://doi.org/10.1016/j.physleta.2014.08.012}{doi:10.1016/j.physleta.2014.08.012}. Equation numbering: \href{https://arxiv.org/abs/1403.7136v2}{arXiv:1403.7136v2}.
+\bibitem{vieira} L. B. Vieira, S. Milz, G. Vitagliano and C. Budroni, ``Witnessing environment dimension through temporal correlations,'' \emph{Quantum} \textbf{8}, 1224 (2024). \href{https://doi.org/10.22331/q-2024-01-10-1224}{doi:10.22331/q-2024-01-10-1224}.
+\bibitem{white} G. A. L. White, F. A. Pollock, L. C. L. Hollenberg, C. D. Hill and K. Modi, ``What can unitary sequences tell us about multi-time physics?,'' \emph{Quantum} \textbf{9}, 1695 (2025). \href{https://doi.org/10.22331/q-2025-04-08-1695}{doi:10.22331/q-2025-04-08-1695}. Section numbering: \href{https://arxiv.org/html/2107.13934v7}{arXiv:2107.13934v7}.
+\end{thebibliography}
+}
+\end{document}
