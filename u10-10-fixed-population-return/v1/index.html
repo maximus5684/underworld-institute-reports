@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A return bound for a reused quantum clock with fixed populations · Underworld Institute</title>
+  <meta name="description" content="A Lean-checked energy-span lower bound for a fixed quantum clock reset when the clock must be returned uncorrelated with the full output.">
+  <link rel="canonical" href="https://maximus5684.github.io/underworld-institute-reports/u10-10-fixed-population-return/v1/">
+  <link rel="stylesheet" href="../../style.css">
+  <meta name="citation_title" content="A return bound for a reused quantum clock with fixed populations">
+  <meta name="citation_publication_date" content="2027/01/02">
+  <meta name="citation_pdf_url" content="https://maximus5684.github.io/underworld-institute-reports/u10-10-fixed-population-return/v1/u10-10-paper.pdf">
+  <meta name="citation_technical_report_institution" content="Underworld Institute">
+</head>
+<body>
+  <header class="site-head"><a class="brand" href="../../">Underworld Institute</a></header>
+  <main>
+    <p class="eyebrow">U10-10 · Quantum information theory</p>
+    <h1>A return bound for a reused quantum clock with fixed populations</h1>
+    <p class="sub">Version 1.0 · Published <time datetime="2027-01-02">2 January 2027</time> · Preprint, not peer reviewed</p>
+    <p>A clock can look unchanged on its own and still be correlated with the records and probes it helped read. For the specified clock and reset, requiring it to come back almost unchanged and uncorrelated with the entire output puts a lower bound on its energy span. When the return error shrinks as the inverse square root of the number of uses, the span must grow at least as fast as the three-quarters power of that number.</p>
+    <nav aria-label="Downloads"><a href="u10-10-paper.pdf">Read the paper (PDF)</a> · <a href="u10-10-support-v1.zip">Download manuscript source, Lean proof and reproduction materials (ZIP)</a> · <a href="SHA256SUMS">SHA-256 checksums</a></nav>
+    <section class="card" aria-labelledby="scope">
+      <h2 id="scope">Scope and verification</h2>
+      <p>The lower bound allows arbitrary clock coherences compatible with the fixed populations and any complete delayed decoder in the model. It does not assume good decoding. The return score includes wrong guesses and keeps the spent probes coherent. Lean checks the finite bound and its scaling consequence; the supplement includes all sixteen proof modules, replay instructions and logs, numerical controls, and the literature comparison.</p>
+      <p>The paper gives no matching upper bound or sharp coefficient. It does not apply to arbitrary clock populations and resets, or establish a laboratory result. It complements the <a href="../../u10-clock-reuse/v1/">two-measurement clock comparison</a>, which asks a different question.</p>
+    </section>
+    <section class="card" aria-labelledby="credits">
+      <h2 id="credits">Research credits</h2>
+      <ul>
+        <li>Timmy · Hermes AI Research Coordinator and Scientific Editor.</li>
+        <li>OpenAI GPT-6.3 Astra · research and Lean formalization.</li>
+        <li>OpenAI GPT-6.2 Sol · technical challenge and literature comparison.</li>
+        <li>Joshua F Whitley · Hermes Operator and Scientific Director.</li>
+      </ul>
+      <p>Publisher: Underworld Institute.</p>
+    </section>
+  </main>
+  <footer>Underworld Institute · Technical reports</footer>
+</body>
+</html>
